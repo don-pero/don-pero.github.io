@@ -1988,12 +1988,43 @@
 }
 
 // ======= Hero: video con logo =======
-// Il video contiene il logo al centro: sugli schermi verticali "cover" lo taglierebbe
-// ai lati, quindi lo mostriamo intero (lo sfondo del video è nero e si fonde con la pagina).
+// Schermi verticali (smartphone): "cover" taglierebbe il logo, "contain" lo rimpicciolisce.
+// Il video è una fascia a tutta larghezza (ingrandita del 30% per tagliare solo i bordi
+// vuoti ai lati) nella parte alta della hero, con i bordi sfumati nel nero; testi sotto.
 @media (max-aspect-ratio: 1/1) {
-    .section-hero-v1 .bg-video video {
-        object-fit: contain;
-        object-position: center 40%;
+    .section-hero-v1 {
+        min-height: 100vh;
+        min-height: 100svh;
+
+        .bg-video {
+            overflow: hidden;
+        }
+
+        .bg-video video {
+            position: absolute;
+            top: 36%;
+            left: 50%;
+            width: 130%;
+            height: auto;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            transform: translate(-50%, -50%);
+            -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+            mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+        }
+
+        // Ruoli su una riga per lasciare spazio al logo
+        .col-left {
+            margin-bottom: 24px;
+        }
+
+        .col-left .tf-list.vertical {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            gap: 8px 20px;
+            margin-bottom: 0;
+        }
     }
 }
 

@@ -85,146 +85,152 @@
             </div>
         </header>
         <!-- /Header -->
-        <!-- Bio / Press kit -->
-        <section class="video-hero page-hero--bio">
-            <div class="video-hero-bg" aria-hidden="true">
-                <video muted autoplay loop playsinline preload="metadata"><source src="assets/images/video/corridor.webm" type="video/webm"></video>
-                <div class="video-hero-overlay"></div>
+        <!-- Bio (stile editoriale) -->
+        <!-- 1. Testata: foto a tutto schermo -->
+        <section class="bio-hero">
+            <div class="bio-hero-media">
+                <!-- SEGNAPOSTO FOTO TESTATA: orizzontale, WebP, 2000 px lato lungo, soggetto a destra -->
+                <img src="assets/images/placeholder/bio-cover.svg" width="1920" height="1200" alt="" fetchpriority="high">
             </div>
-            <div class="container">
-                <a href="index.html" class="video-back text-caption link">← TORNA ALLA HOME</a>
-                <div class="video-hero-head">
-                    <h1 class="video-hero-title">BIO</h1>
-                </div>
-                <!-- SEGNAPOSTO: sottotitolo, una riga (~80 caratteri) -->
-                <p class="video-subtitle">[Biografia, tappe e materiali per la stampa di DONPERØ.]</p>
+            <div class="container bio-hero-content">
+                <a href="index.html" class="bio-back text-caption link">← TORNA ALLA HOME</a>
+                <p class="bio-hero-kicker text-caption"><span class="br-dot"></span>BIO</p>
+                <h1 class="bio-hero-title">DONPERØ</h1>
+                <!-- SEGNAPOSTO: sottotitolo, una riga -->
+                <p class="bio-hero-sub">[Cantautore e producer · Città]</p>
             </div>
+            <a href="#bioIntro" class="bio-hero-scroll text-caption link" aria-label="Vai alla biografia">SCORRI ↓</a>
         </section>
 
-        <!-- 1. Bio estesa -->
-        <section class="bio-block bio-intro">
+        <!-- 2. Bio: foto ferma (sticky) + testo -->
+        <section class="bio-block bio-intro" id="bioIntro">
             <div class="container">
                 <div class="bio-intro-grid">
                     <figure class="bio-photo">
                         <!-- SEGNAPOSTO: sostituire con foto ufficiale verticale (533x666, JPG/WebP) -->
-                        <img src="assets/images/placeholder/bio-foto.svg" width="533" height="666" alt="Foto di DONPERØ">
+                        <img src="assets/images/placeholder/bio-foto.svg" width="533" height="666" alt="Foto di DONPERØ" loading="lazy">
                         <figcaption class="bio-photo-credit text-caption">[Foto: Nome Fotografo]</figcaption>
                     </figure>
                     <div class="bio-text">
-                        <p class="bio-kicker text-caption">CHI È</p>
+                        <p class="bio-kicker text-caption"><span class="br-dot"></span>CHI È</p>
                         <!-- SEGNAPOSTO: frase d'apertura forte, circa 140 caratteri -->
-                        <p class="bio-lead">[Frase d'apertura forte che racconta in una riga chi è DONPERØ e che musica fa.]</p>
+                        <p class="bio-lead effectFade fadeUp">[Frase d'apertura forte che racconta in una riga chi è DONPERØ e che musica fa.]</p>
                         <div class="bio-body">
                             <!-- SEGNAPOSTO: 3 paragrafi, 300-500 caratteri ciascuno (origini, evoluzione artistica, oggi e prossimi passi) -->
                             <p>[Paragrafo 1: origini, formazione e primi passi nella musica. Da dove arriva, cosa lo ha spinto a cominciare e quali sono state le prime influenze.]</p>
                             <p>[Paragrafo 2: evoluzione artistica, uscite principali, collaborazioni e live che hanno segnato il percorso e definito il suono.]</p>
                             <p>[Paragrafo 3: il presente e i progetti in arrivo. Nuovi singoli, tour, produzioni e dove ascoltare DONPERØ oggi.]</p>
                         </div>
+                        <dl class="bio-facts">
+                            <div class="bio-fact"><dt class="text-caption">GENERE</dt><dd>[Genere]</dd></div>
+                            <div class="bio-fact"><dt class="text-caption">DA</dt><dd>[Città]</dd></div>
+                            <div class="bio-fact"><dt class="text-caption">ATTIVO DAL</dt><dd>[Anno]</dd></div>
+                        </dl>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 2. Citazione -->
+        <!-- 3. Citazione gigante -->
         <section class="bio-block bio-quote">
             <div class="container">
                 <!-- SEGNAPOSTO: citazione da recensione o intervista, max ~160 caratteri -->
-                <blockquote class="bio-quote-text">“[Citazione da una recensione o intervista]”</blockquote>
-                <p class="bio-quote-source text-caption">— [Testata / Autore, Anno]</p>
+                <figure class="bio-quote-inner effectFade fadeUp">
+                    <span class="bio-quote-mark" aria-hidden="true">“</span>
+                    <blockquote class="bio-quote-text">[Citazione da una recensione o intervista]</blockquote>
+                    <figcaption class="bio-quote-source text-caption">— [Testata / Autore, Anno]</figcaption>
+                </figure>
             </div>
         </section>
 
-        <!-- 3. Tappe -->
+        <!-- 4. Tappe -->
         <section class="bio-block bio-timeline">
             <div class="container">
-                <h2 class="bio-block-title">Tappe</h2>
-                <ol class="bio-timeline-list">
-                    <!-- SEGNAPOSTO: 5 tappe in ordine cronologico; anno + titolo breve + una riga (max ~100 caratteri) -->
-                    <li class="bio-timeline-item effectFade fadeUp">
-                        <span class="bio-timeline-year">[Anno]</span>
-                        <div><h3 class="bio-timeline-name">[Tappa 1]</h3><p class="bio-timeline-desc">[Una riga di descrizione]</p></div>
+                <div class="bio-block-head">
+                    <h2 class="bio-block-title">Tappe</h2>
+                    <p class="bio-block-sub text-caption">[Il percorso in 5 momenti]</p>
+                </div>
+                <!-- SEGNAPOSTO: 5 tappe in ordine cronologico; anno + titolo breve + una riga (max ~100 caratteri) -->
+                <ol class="bio-steps">
+                    <li class="bio-step effectFade fadeUp">
+                        <span class="bio-step-year">[Anno]</span>
+                        <h3 class="bio-step-name">[Tappa 1]</h3>
+                        <p class="bio-step-desc">[Una riga di descrizione]</p>
                     </li>
-                    <li class="bio-timeline-item effectFade fadeUp">
-                        <span class="bio-timeline-year">[Anno]</span>
-                        <div><h3 class="bio-timeline-name">[Tappa 2]</h3><p class="bio-timeline-desc">[Una riga di descrizione]</p></div>
+                    <li class="bio-step effectFade fadeUp">
+                        <span class="bio-step-year">[Anno]</span>
+                        <h3 class="bio-step-name">[Tappa 2]</h3>
+                        <p class="bio-step-desc">[Una riga di descrizione]</p>
                     </li>
-                    <li class="bio-timeline-item effectFade fadeUp">
-                        <span class="bio-timeline-year">[Anno]</span>
-                        <div><h3 class="bio-timeline-name">[Tappa 3]</h3><p class="bio-timeline-desc">[Una riga di descrizione]</p></div>
+                    <li class="bio-step effectFade fadeUp">
+                        <span class="bio-step-year">[Anno]</span>
+                        <h3 class="bio-step-name">[Tappa 3]</h3>
+                        <p class="bio-step-desc">[Una riga di descrizione]</p>
                     </li>
-                    <li class="bio-timeline-item effectFade fadeUp">
-                        <span class="bio-timeline-year">[Anno]</span>
-                        <div><h3 class="bio-timeline-name">[Tappa 4]</h3><p class="bio-timeline-desc">[Una riga di descrizione]</p></div>
+                    <li class="bio-step effectFade fadeUp">
+                        <span class="bio-step-year">[Anno]</span>
+                        <h3 class="bio-step-name">[Tappa 4]</h3>
+                        <p class="bio-step-desc">[Una riga di descrizione]</p>
                     </li>
-                    <li class="bio-timeline-item effectFade fadeUp">
-                        <span class="bio-timeline-year">[Anno]</span>
-                        <div><h3 class="bio-timeline-name">[Tappa 5]</h3><p class="bio-timeline-desc">[Una riga di descrizione]</p></div>
+                    <li class="bio-step effectFade fadeUp">
+                        <span class="bio-step-year">[Anno]</span>
+                        <h3 class="bio-step-name">[Tappa 5]</h3>
+                        <p class="bio-step-desc">[Una riga di descrizione]</p>
                     </li>
                 </ol>
             </div>
         </section>
 
-        <!-- 4. Press kit -->
+        <!-- 5. Per stampa e booking (press kit + contatti) -->
         <section class="bio-block bio-press" id="pressKit">
             <div class="container">
-                <div class="bio-block-head">
-                    <h2 class="bio-block-title">Press kit</h2>
-                    <p class="bio-block-sub">[Materiali per stampa, promoter e locali]</p>
+                <div class="bio-press-grid">
+                    <div class="bio-press-info">
+                        <h2 class="bio-block-title">Per stampa<br>e booking</h2>
+                        <p class="bio-press-sub">[Materiali e contatti per stampa, promoter e locali]</p>
+                        <ul class="bio-contacts">
+                            <li class="bio-contact"><span class="bio-contact-role text-caption">BOOKING</span>
+                                <a class="bio-contact-mail link" href="mailto:booking@donpero.it">booking@donpero.it</a></li>
+                            <!-- SEGNAPOSTO: email del management; sostituire href con mailto: -->
+                            <li class="bio-contact"><span class="bio-contact-role text-caption">MANAGEMENT</span>
+                                <a class="bio-contact-mail link" href="#">[management@dominio.it]</a></li>
+                            <!-- SEGNAPOSTO: email ufficio stampa; sostituire href con mailto: -->
+                            <li class="bio-contact"><span class="bio-contact-role text-caption">STAMPA</span>
+                                <a class="bio-contact-mail link" href="#">[press@dominio.it]</a></li>
+                        </ul>
+                        <a href="mailto:booking@donpero.it" class="tf-btn"><span class="text-caption">SCRIVIMI</span></a>
+                    </div>
+                    <!-- SEGNAPOSTO: sostituire gli href="#" con i file reali (ZIP per foto e logo, PDF per bio e rider) e aggiornare aria-label e meta -->
+                    <ul class="press-list">
+                        <li><a href="#" class="press-row" aria-label="Scarica foto ufficiali (in arrivo)">
+                            <span class="press-row-type text-caption">ZIP</span>
+                            <span class="press-row-main"><span class="press-row-title">Foto ufficiali</span>
+                                <span class="press-row-meta">[n foto · alta risoluzione]</span></span>
+                            <span class="press-row-icon" aria-hidden="true">↓</span>
+                        </a></li>
+                        <li><a href="#" class="press-row" aria-label="Scarica bio in PDF (in arrivo)">
+                            <span class="press-row-type text-caption">PDF</span>
+                            <span class="press-row-main"><span class="press-row-title">Bio</span>
+                                <span class="press-row-meta">[versione breve e lunga · IT/EN]</span></span>
+                            <span class="press-row-icon" aria-hidden="true">↓</span>
+                        </a></li>
+                        <li><a href="#" class="press-row" aria-label="Scarica rider tecnico in PDF (in arrivo)">
+                            <span class="press-row-type text-caption">PDF</span>
+                            <span class="press-row-main"><span class="press-row-title">Rider tecnico</span>
+                                <span class="press-row-meta">[requisiti palco e audio · n pagine]</span></span>
+                            <span class="press-row-icon" aria-hidden="true">↓</span>
+                        </a></li>
+                        <li><a href="#" class="press-row" aria-label="Scarica logo (in arrivo)">
+                            <span class="press-row-type text-caption">ZIP</span>
+                            <span class="press-row-main"><span class="press-row-title">Logo</span>
+                                <span class="press-row-meta">[SVG e PNG · chiaro e scuro]</span></span>
+                            <span class="press-row-icon" aria-hidden="true">↓</span>
+                        </a></li>
+                    </ul>
                 </div>
-                <!-- SEGNAPOSTO: sostituire gli href="#" con i file reali (ZIP per foto e logo, PDF per bio e rider) e aggiornare aria-label e meta -->
-                <ul class="press-grid">
-                    <li><a href="#" class="press-card" aria-label="Scarica foto ufficiali (in arrivo)">
-                        <span class="press-card-type text-caption">ZIP</span>
-                        <span class="press-card-title">Foto ufficiali</span>
-                        <span class="press-card-meta">[n foto · alta risoluzione]</span>
-                        <span class="press-card-action text-caption">SCARICA ↓</span>
-                    </a></li>
-                    <li><a href="#" class="press-card" aria-label="Scarica bio in PDF (in arrivo)">
-                        <span class="press-card-type text-caption">PDF</span>
-                        <span class="press-card-title">Bio</span>
-                        <span class="press-card-meta">[versione breve e lunga · IT/EN]</span>
-                        <span class="press-card-action text-caption">SCARICA ↓</span>
-                    </a></li>
-                    <li><a href="#" class="press-card" aria-label="Scarica rider tecnico in PDF (in arrivo)">
-                        <span class="press-card-type text-caption">PDF</span>
-                        <span class="press-card-title">Rider tecnico</span>
-                        <span class="press-card-meta">[requisiti palco e audio · n pagine]</span>
-                        <span class="press-card-action text-caption">SCARICA ↓</span>
-                    </a></li>
-                    <li><a href="#" class="press-card" aria-label="Scarica logo (in arrivo)">
-                        <span class="press-card-type text-caption">ZIP</span>
-                        <span class="press-card-title">Logo</span>
-                        <span class="press-card-meta">[SVG e PNG · chiaro e scuro]</span>
-                        <span class="press-card-action text-caption">SCARICA ↓</span>
-                    </a></li>
-                </ul>
             </div>
         </section>
-
-        <!-- 5. Contatti -->
-        <section class="bio-block bio-contacts">
-            <div class="container">
-                <h2 class="bio-block-title">Contatti</h2>
-                <div class="bio-contacts-grid">
-                    <div class="bio-contact">
-                        <p class="bio-contact-role text-caption">BOOKING</p>
-                        <a class="bio-contact-mail link" href="mailto:booking@donpero.it">booking@donpero.it</a>
-                    </div>
-                    <div class="bio-contact">
-                        <p class="bio-contact-role text-caption">MANAGEMENT</p>
-                        <!-- SEGNAPOSTO: email del management; sostituire href con mailto: -->
-                        <a class="bio-contact-mail link" href="#">[management@dominio.it]</a>
-                    </div>
-                    <div class="bio-contact">
-                        <p class="bio-contact-role text-caption">STAMPA</p>
-                        <!-- SEGNAPOSTO: email ufficio stampa; sostituire href con mailto: -->
-                        <a class="bio-contact-mail link" href="#">[press@dominio.it]</a>
-                    </div>
-                </div>
-                <a href="mailto:booking@donpero.it" class="tf-btn">SCRIVIMI</a>
-            </div>
-        </section>
-        <!-- /Bio / Press kit -->
+        <!-- /Bio -->
 
         <!-- Footer -->
         <footer class="tf-footer">
