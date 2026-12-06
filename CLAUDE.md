@@ -3,13 +3,14 @@
 Sito statico dell'artista musicale **DONPERØ** (scritto con lettere normali + "Ø", mai con caratteri Unicode "grassetto"; mail `booking@donpero.it`), costruito sul template "Davies – Personal Portfolio" (Themesflat). Testi in italiano, per ora segnaposto. Obiettivo: sito minimal, interessante ma con poche informazioni.
 
 ## Stato attuale
-- `index.html` one-page: Hero (nome grande `.davies-large`, video di sfondo), Musica `#workScroll` (slick), (sezione Video rimossa dalla home: i video stanno solo in `video.html`), Service (COMMENTATA con marcatori "SERVICE disattivata", anche nei menu: non riattivare senza richiesta), Bio `#aboutScroll` (segnaposto tra [parentesi quadre] + commenti "SEGNAPOSTO"; foto e firma provvisorie in `assets/images/placeholder/`), Contatti `#contactScroll` (form senza backend; `input[name=motivo]` nascosto non ancora valorizzato dal nice-select), Footer (senza la scritta grande `.img-agency`: rimossa su richiesta).
+- `index.html` one-page: Hero (nome grande `.davies-large`, video di sfondo), Musica `#workScroll` (slick), (sezione Video rimossa dalla home: i video stanno solo in `video.html`), Service (COMMENTATA con marcatori "SERVICE disattivata", anche nei menu: non riattivare senza richiesta), Bio `#aboutScroll` (segnaposto tra [parentesi quadre] + commenti "SEGNAPOSTO"; foto e firma provvisorie in `assets/images/placeholder/`), Ascolta ora `#listenScroll` (al posto dei Contatti: info ultima uscita a sinistra + player Spotify segnaposto con iframe commentato a destra; solo una riga piccola "Ascolta anche su": i social stanno SOLO nel footer (icone `.tf-social-icon.footer-social`, SVG inline da Simple Icons, stile in `_footer.scss`), non ripeterli; classi `.listen-*`), Footer (senza la scritta grande `.img-agency`: rimossa su richiesta).
 - `video.html`: galleria video. Dati in `assets/js/videos-data.js` (lista `VIDEO`, istruzioni in testa), logica in `assets/js/videos.js` (ID YouTube, anteprime i.ytimg.com, filtri per tipo, modale Bootstrap con iframe youtube-nocookie). Stili in `assets/scss/component/elements/_video-gallery.scss`.
-- `bio.html`: Bio / Press kit con segnaposto tra [parentesi quadre] (bio estesa, citazione, tappe, press kit con `href="#"`, contatti). Testata che riusa le classi `.video-hero*` (+ `page-hero--bio`). Stili in `assets/scss/component/elements/_bio-page.scss`.
+- `bio.html`: Bio / Press kit con segnaposto tra [parentesi quadre] (bio estesa, citazione, tappe, press kit con `href="#"`, sezione Contatti). Testata che riusa le classi `.video-hero*` (+ `page-hero--bio`). Stili in `assets/scss/component/elements/_bio-page.scss`.
 - `404.html` in italiano. Pagine demo del template eliminate (version-2, landing, blog-*).
-- Rimossi preloader e cursore custom. Logo header = testo `.logo-text` "DONPERØ". Menu: 01 Musica · 02 Video · 03 Bio · 04 Contatti; "Video" punta sempre a `video.html` e "Bio" sempre a `bio.html` (in tutte le pagine; nella pagina corrente la voce ha `active` + `aria-current="page"`), le altre voci a `#sezione` nella home e a `index.html#sezione` nelle pagine secondarie.
+- Rimossi preloader e cursore custom. Logo header = testo `.logo-text` "DONPERØ". Menu: 01 Musica · 02 Video · 03 Bio (voce Contatti rimossa dai menu); "Video" punta sempre a `video.html` e "Bio" sempre a `bio.html` (in tutte le pagine; nella pagina corrente la voce ha `active` + `aria-current="page"`), le altre voci a `#sezione` nella home e a `index.html#sezione` nelle pagine secondarie.
 - Header: nelle pagine con testata a video (`index`, `video`, `bio`) `<header class="tf-header">` SENZA `m-0`, così si sovrappone al video (margin-bottom negativo); `m-0` solo in `404.html`, che non ha testata a video.
-- Decisioni: Contatti restano nella home (no pagina separata); una pagina "Bio / Press kit" solo quando ci sarà materiale.
+- Contatti: nessuna sezione/form in home; i contatti sono `mailto:booking@donpero.it` (pulsante CONTATTI in header, voce LIVE in hero, SCRIVIMI in bio) + la sezione Contatti di `bio.html`. Nessun link deve puntare a `#contactScroll`.
+- Decisioni: una pagina "Bio / Press kit" solo quando ci sarà materiale.
 
 ## Stack e struttura
 - HTML statico, nessun framework. Bootstrap 5, jQuery, GSAP (ScrollTrigger, ScrollSmoother, SplitText, ScrollToPlugin), Swiper, Slick, Odometer, jQuery Nice Select, Unicorn Studio (sfondi animati). Font Figtree da Google Fonts (`assets/fonts/fonts.css`), icone font Icomoon (`assets/icon/icomoon/`, classi `icon-*`).
@@ -20,7 +21,7 @@ Sito statico dell'artista musicale **DONPERØ** (scritto con lettere normali + "
 - In locale: `python3 -m http.server` dalla root.
 
 ## Vincoli e problemi noti
-- Il modulo contatti (`form.form-cta` in index) non ha `action`/`method` né `name` sui campi e nessun JS lo invia: va collegato a un servizio esterno (es. Formspree) se l'hosting è statico. Hosting non ancora deciso.
+- Player "Ascolta ora": per attivarlo decommentare l'iframe in `#listenScroll` con l'ID del brano e cancellare `.listen-placeholder`. `jquery.nice-select.min.js` resta caricato ma non è più usato in home (innocuo).
 - `href="#"` segnaposto (social, uscite, video): sostituirli o rimuoverli quando si personalizza la sezione.
 - Mancano Open Graph, `robots.txt`, `sitemap.xml`.
 - Cartelle/file demo da non usare come contenuto: `assets/images/demo/`, `assets/icon/icomoon/demo*`.
