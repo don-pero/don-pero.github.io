@@ -1986,3 +1986,13 @@
         }
     }
 }
+
+// ======= Hero: video con logo =======
+// Il video contiene il logo al centro: sugli schermi verticali "cover" lo taglierebbe
+// ai lati, quindi lo mostriamo intero (lo sfondo del video è nero e si fonde con la pagina).
+@media (max-aspect-ratio: 1/1) {
+    .section-hero-v1 .bg-video video {
+        object-fit: contain;
+        object-position: center 40%;
+    }
+}

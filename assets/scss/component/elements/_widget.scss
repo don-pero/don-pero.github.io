@@ -810,3 +810,70 @@
     white-space: nowrap;
     color: var(--white);
 }
+
+// ======= Preloader discreto =======
+// Variante del preloader del template: sfondo nero, nome al centro e una sottile
+// linea --primary che si riempie (le due .inner-bar animate da gsapAnimation.js),
+// poi l'uscita a tendina del template (--preloader-clip).
+.preloader.preloader--minimal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .preloader-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .preloader-name {
+        font-size: 20px;
+        font-weight: 550;
+        letter-spacing: 0.08em;
+        line-height: 1;
+        color: var(--white);
+        text-transform: none;
+        animation: preloaderPulse 1.6s ease-in-out infinite;
+    }
+
+    .preloader-gutters {
+        position: relative;
+        inset: auto;
+        width: 160px;
+        height: 1px;
+        background-color: var(--white-16);
+        z-index: auto;
+
+        .bar {
+            width: 50%;
+        }
+    }
+
+    // Sicurezza: se il JS non parte, il preloader sparisce da solo dopo 6 secondi
+    animation: preloaderFailsafe 0.4s ease 6s forwards;
+}
+
+@keyframes preloaderPulse {
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+@keyframes preloaderFailsafe {
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .preloader.preloader--minimal .preloader-name {
+        animation: none;
+    }
+}

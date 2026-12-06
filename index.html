@@ -41,6 +41,18 @@
     <!-- /Scroll Top -->
 
 
+    <!-- Preload (versione discreta: nome + linea di avanzamento; animazione in gsapAnimation.js > loader) -->
+    <div class="preloader preloader--minimal" aria-hidden="true">
+        <div class="preloader-inner">
+            <span class="preloader-name">DONPERØ</span>
+            <div class="preloader-gutters">
+                <div class="bar"><div class="inner-bar"></div></div>
+                <div class="bar"><div class="inner-bar"></div></div>
+            </div>
+        </div>
+    </div>
+    <!-- /Preload -->
+
     <main id="wrapper">
         <!-- Header -->
         <header class="tf-header">
@@ -52,7 +64,7 @@
                                 <span class="logo-text">DONPERØ</span>
                             </a>
                         </div>
-                        <div class="col-6 d-none d-md-block">
+                        <div class="col-md-8 d-none d-md-block">
                             <div class="box-navigation">
                                 <ul class="nav-menu-main">
                                     <li class="menu-item"><a href="#workScroll" class="item-link link text-caption"><span>01
@@ -69,19 +81,16 @@ SERVICE disattivata -->
                                 </ul>
                             </div>
                         </div>
-                        <div class="col-3 col-md-2 d-none d-sm-block">
-                            <div class="header-contact">
-                                <a href="mailto:booking@donpero.it" class="link text-caption">BOOKING@DONPERO.IT</a>
-                                <p class="text-caption">
-                                    ORA <span class="clock"></span>
-                                </p>
-                            </div>
-                        </div>
-                        <div class="col-6 col-sm-3 col-md-2 d-flex justify-content-end align-items-start">
-                            <button type="button" class="btn-mobile-menu open-mb-menu text-caption text-white link">
+                        <div class="col-6 col-md-2 d-flex justify-content-end align-items-start">
+                            <button type="button" class="btn-mobile-menu open-mb-menu text-caption text-white link d-md-none">
                                 <i class="icon icon-menu"></i>
                                 MENU
                             </button>
+                            <a href="mailto:booking@donpero.it" class="tf-btn d-none d-md-flex">
+                                <span class="text-caption">
+                                    CONTATTI
+                                </span>
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -92,8 +101,10 @@ SERVICE disattivata -->
         <div class="section-hero-v1">
             <div class="overlay"></div>
             <div class="bg-video">
-                <video class="" muted="" autoplay="" loop="" playsinline="">
-                    <source src="assets/images/video/corridor.webm" type="video/mp4">
+                <!-- Video di sfondo con il logo animato di DONPERØ (fa da titolo della pagina).
+                     Per sostituirlo: MP4 H.264 senza audio, con avvio rapido (ffmpeg -movflags +faststart) -->
+                <video muted autoplay loop playsinline preload="auto" poster="assets/images/video/hero-donpero-poster.webp">
+                    <source src="assets/images/video/hero-donpero.mp4" type="video/mp4">
                 </video>
                 <div class="video-overlay"></div>
                 <div class="video-overlay-2"></div>
@@ -109,11 +120,8 @@ SERVICE disattivata -->
                                     <li><a href="#aboutScroll" class="link effectFade fadeUp">PRODUCER</a></li>
                                     <li><a href="mailto:booking@donpero.it" class="link effectFade fadeUp">LIVE</a></li>
                                 </ul>
-                                <div class="davies-large">
-                                    <div class="effectFade fadeRotateX">
-                                        DONPERØ<span class="text-primary">_</span>
-                                    </div>
-                                </div>
+                                <!-- Il titolo visibile è il logo nel video: il nome resta qui per Google e i lettori di schermo -->
+                                <h1 class="visually-hidden">DONPERØ – cantautore e producer</h1>
                             </div>
                         </div>
                         <div class="col-md-4">
