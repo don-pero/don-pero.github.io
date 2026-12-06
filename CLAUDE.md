@@ -1,0 +1,41 @@
+# Sito Don Pero
+
+Sito statico dell'artista musicale **DONPERØ** (scritto con lettere normali + "Ø", mai con caratteri Unicode "grassetto"; mail `booking@donpero.it`), costruito sul template "Davies – Personal Portfolio" (Themesflat). Testi in italiano, per ora segnaposto. Obiettivo: sito minimal, interessante ma con poche informazioni.
+
+## Stato attuale
+- `index.html` one-page: Hero (nome grande `.davies-large`, video di sfondo), Musica `#workScroll` (slick), (sezione Video rimossa dalla home: i video stanno solo in `video.html`), Service (COMMENTATA con marcatori "SERVICE disattivata", anche nei menu: non riattivare senza richiesta), Bio `#aboutScroll` (segnaposto tra [parentesi quadre] + commenti "SEGNAPOSTO"; foto e firma provvisorie in `assets/images/placeholder/`), Contatti `#contactScroll` (form senza backend; `input[name=motivo]` nascosto non ancora valorizzato dal nice-select), Footer (senza la scritta grande `.img-agency`: rimossa su richiesta).
+- `video.html`: galleria video. Dati in `assets/js/videos-data.js` (lista `VIDEO`, istruzioni in testa), logica in `assets/js/videos.js` (ID YouTube, anteprime i.ytimg.com, filtri per tipo, modale Bootstrap con iframe youtube-nocookie). Stili in `assets/scss/component/elements/_video-gallery.scss`.
+- `bio.html`: Bio / Press kit con segnaposto tra [parentesi quadre] (bio estesa, citazione, tappe, press kit con `href="#"`, contatti). Testata che riusa le classi `.video-hero*` (+ `page-hero--bio`). Stili in `assets/scss/component/elements/_bio-page.scss`.
+- `404.html` in italiano. Pagine demo del template eliminate (version-2, landing, blog-*).
+- Rimossi preloader e cursore custom. Logo header = testo `.logo-text` "DONPERØ". Menu: 01 Musica · 02 Video · 03 Bio · 04 Contatti; "Video" punta sempre a `video.html` e "Bio" sempre a `bio.html` (in tutte le pagine; nella pagina corrente la voce ha `active` + `aria-current="page"`), le altre voci a `#sezione` nella home e a `index.html#sezione` nelle pagine secondarie.
+- Header: nelle pagine con testata a video (`index`, `video`, `bio`) `<header class="tf-header">` SENZA `m-0`, così si sovrappone al video (margin-bottom negativo); `m-0` solo in `404.html`, che non ha testata a video.
+- Decisioni: Contatti restano nella home (no pagina separata); una pagina "Bio / Press kit" solo quando ci sarà materiale.
+
+## Stack e struttura
+- HTML statico, nessun framework. Bootstrap 5, jQuery, GSAP (ScrollTrigger, ScrollSmoother, SplitText, ScrollToPlugin), Swiper, Slick, Odometer, jQuery Nice Select, Unicorn Studio (sfondi animati). Font Figtree da Google Fonts (`assets/fonts/fonts.css`), icone font Icomoon (`assets/icon/icomoon/`, classi `icon-*`).
+- Header, menu mobile e footer sono **duplicati in ogni pagina** (nessun frammento condiviso): una modifica al menu/footer va replicata in tutte le pagine attive.
+- Stile: sorgente in `assets/scss/` (`app.scss` → `abstracts/` variabili e mixin, `core/`, `component/` con un partial per componente). `assets/css/styles.css` (~7.400 righe) è **GENERATO**: modifica gli `.scss`, poi `bash .claude/scripts/build-css.sh`. Colori in `abstracts/_variable.scss` (`--primary` ecc.; varianti `[data-color-primary]`). Altri CSS in `assets/css/` sono librerie: non toccarli.
+- JS: `assets/js/main.js` (funzioni del template, indice in testa al file), `gsapAnimation.js` (animazioni GSAP), `carousel.js` (Swiper/Slick, configurati via attributi `data-*` sul markup). Il resto di `assets/js/` sono librerie minificate: non toccarle.
+- Immagini in `assets/images/` (`section/`, `blog/`, `brand/`, `logo/`, `item/`, `video/`). Nuove immagini: WebP, max 2000 px lato lungo, `cwebp -q 80 -m 6 -metadata none -resize <w> 0`; dimensioni con `sips -g pixelWidth -g pixelHeight`.
+- In locale: `python3 -m http.server` dalla root.
+
+## Vincoli e problemi noti
+- Il modulo contatti (`form.form-cta` in index) non ha `action`/`method` né `name` sui campi e nessun JS lo invia: va collegato a un servizio esterno (es. Formspree) se l'hosting è statico. Hosting non ancora deciso.
+- `href="#"` segnaposto (social, uscite, video): sostituirli o rimuoverli quando si personalizza la sezione.
+- Mancano Open Graph, `robots.txt`, `sitemap.xml`.
+- Cartelle/file demo da non usare come contenuto: `assets/images/demo/`, `assets/icon/icomoon/demo*`.
+
+## Lettura efficiente dei file grandi
+Non leggere per intero `index.html` (~1.000 righe), `assets/css/styles.css`, `gsapAnimation.js` o `_section.scss`: trova la sezione con Grep (`-n`) e leggi solo l'intervallo necessario.
+
+## Verifica
+`bash .claude/scripts/check-site.sh` → riferimenti locali mancanti (immagini, CSS, JS, link) e segnaposto `href="#"` residui. Eseguilo dopo ogni modifica a percorsi o markup. Dopo modifiche SCSS: `bash .claude/scripts/build-css.sh`.
+
+## Orchestrazione (sessione principale)
+Claude è l'orchestratore; due subagent in `.claude/agents/`: `web-developer` (HTML, JS, contenuti, immagini, SEO, accessibilità) e `css-expert` (SCSS in `assets/scss/` e compilazione).
+- **Fai da solo** i compiti piccoli (≤ ~3 modifiche puntuali, un file, nessuna esplorazione): costa meno di avviare un agente.
+- **Delega** i compiti più ampi. Nel prompt passa ciò che sai già (file, righe, classi, decisioni prese dall'utente) così l'agente non riesplora.
+- **Parallelo** solo se i file non si sovrappongono; se servono entrambi sullo stesso markup: prima `web-developer` (classi/markup), poi `css-expert` con le classi ricevute.
+- **Follow-up** a un agente già usato: SendMessage, non un nuovo avvio (conserva il contesto).
+- **Ambiguità**: le domande all'utente le fa l'orchestratore; gli agenti si fermano e propongono opzioni.
+- **Chiusura**: esegui `check-site.sh`, riassumi all'utente le modifiche. Nessun commit/push senza richiesta.

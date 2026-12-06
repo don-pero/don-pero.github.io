@@ -1,0 +1,13 @@
+# macOS / editor
+.DS_Store
+.idea/
+.vscode/
+node_modules/
+
+# Video del template non usati dal sito (troppo pesanti per GitHub: wave-bg.mp4 è 70 MB)
+assets/images/video/wave-bg.mp4
+assets/images/video/nexbot.mp4
+assets/images/video/davies-video.mp4
+
+# Impostazioni locali di Claude Code
+.claude/settings.local.json

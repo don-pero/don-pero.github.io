@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="533" height="666" viewBox="0 0 533 666">
+  <!-- SEGNAPOSTO: sostituire con una foto verticale dell'artista (rapporto 4:5, almeno 1066x1332 px, WebP) -->
+  <rect width="533" height="666" fill="#141414"/>
+  <g stroke="#ffffff" stroke-opacity="0.08" stroke-width="1">
+    <path d="M0 0L533 666M533 0L0 666"/>
+    <rect x="24.5" y="24.5" width="484" height="617" fill="none" stroke-dasharray="6 6" stroke-opacity="0.24"/>
+  </g>
+  <circle cx="266.5" cy="270" r="64" fill="none" stroke="#ffffff" stroke-opacity="0.24"/>
+  <path d="M170 430c18-58 58-88 96.5-88S345 372 363 430" fill="none" stroke="#ffffff" stroke-opacity="0.24"/>
+  <text x="266.5" y="520" fill="#ffffff" fill-opacity="0.72" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="600" letter-spacing="3" text-anchor="middle">FOTO ARTISTA</text>
+  <text x="266.5" y="552" fill="#ffffff" fill-opacity="0.4" font-family="Helvetica, Arial, sans-serif" font-size="14" letter-spacing="1" text-anchor="middle">verticale 4:5 · min 1066 × 1332 px</text>
+</svg>

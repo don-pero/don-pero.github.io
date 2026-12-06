@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="111" height="40" viewBox="0 0 111 40">
+  <!-- SEGNAPOSTO: sostituire con la firma/logo dell'artista (SVG o PNG trasparente, circa 111x40) -->
+  <rect x="0.5" y="0.5" width="110" height="39" rx="6" fill="none" stroke="#ffffff" stroke-opacity="0.4" stroke-dasharray="4 4"/>
+  <text x="55.5" y="25" fill="#ffffff" fill-opacity="0.8" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="600" letter-spacing="1.5" text-anchor="middle">FIRMA</text>
+</svg>

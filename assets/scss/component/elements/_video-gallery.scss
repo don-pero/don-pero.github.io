@@ -1,0 +1,511 @@
+@use "../../abstracts/index" as *;
+
+/* ---------- Pagina galleria video (video.html): in evidenza + griglia ---------- */
+
+/* Testata con video di sfondo */
+.video-hero {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: flex-end;
+    min-height: max(70vh, 520px);
+    // L'header è sovrapposto (margin-bottom negativo): spazio sopra
+    padding: 160px 0 40px;
+    background-color: #000;
+    overflow: hidden;
+
+    > .container {
+        position: relative;
+        z-index: 1;
+    }
+
+    @include res(md) {
+        min-height: 0;
+        padding: 128px 0 32px;
+    }
+}
+
+.video-hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: #000;
+
+    video {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+}
+
+.video-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0) 70%),
+        rgba(0, 0, 0, 0.55);
+}
+
+.video-back {
+    display: inline-block;
+    margin-bottom: 24px;
+    color: var(--white-64);
+    transition: color 0.3s ease;
+
+    &:hover,
+    &:focus-visible {
+        color: var(--primary);
+    }
+}
+
+.video-hero-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.video-hero-title {
+    margin: 0;
+    color: var(--white);
+    font-size: clamp(64px, 12vw, 176px);
+    line-height: 0.9;
+    font-weight: 550;
+    letter-spacing: -0.06em;
+}
+
+.video-count {
+    margin: 0 0 8px;
+    color: var(--white-64);
+}
+
+.video-subtitle {
+    margin-top: 16px;
+    max-width: 520px;
+    color: var(--white-64);
+}
+
+/* Filtri come testo sottolineato */
+.video-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 28px;
+    margin-top: 40px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--white-16);
+}
+
+.video-filter {
+    position: relative;
+    padding: 4px 0;
+    border: 0;
+    background: none;
+    color: var(--white-64);
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: color 0.3s ease;
+
+    &::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -2px;
+        width: 100%;
+        height: 1px;
+        background-color: var(--primary);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.4s ease;
+    }
+
+    &:hover {
+        color: var(--white);
+    }
+
+    &.active,
+    &[aria-pressed="true"] {
+        color: var(--white);
+
+        &::after {
+            transform: scaleX(1);
+        }
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--primary);
+        outline-offset: 4px;
+    }
+}
+
+/* Elenco */
+.video-list {
+    padding-top: 80px;
+    padding-bottom: 120px;
+
+    @include res(xxl) {
+        padding-bottom: 80px;
+    }
+
+    @include res(lg) {
+        padding-top: 48px;
+        padding-bottom: 60px;
+    }
+}
+
+.video-featured:empty {
+    display: none;
+}
+
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px 30px;
+
+    @include res(md) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.video-empty {
+    padding: 80px 16px;
+    text-align: center;
+    color: var(--white-64);
+
+    &[hidden] {
+        display: none !important;
+    }
+}
+
+/* Card */
+.video-card {
+    position: relative;
+
+    &.is-featured {
+        margin-bottom: 40px;
+
+        .video-card-media {
+            aspect-ratio: 21 / 9;
+
+            @include res(md) {
+                aspect-ratio: 16 / 9;
+            }
+        }
+
+        .video-card-info {
+            padding: 40px;
+
+            @include res(md) {
+                padding: 24px;
+            }
+        }
+
+        .video-card-num {
+            font-size: 64px;
+
+            @include res(md) {
+                font-size: 40px;
+            }
+        }
+
+        .video-card-title {
+            font-size: clamp(32px, 4vw, 56px);
+        }
+
+        .video-play {
+            width: 96px;
+            height: 96px;
+
+            &::after {
+                border-width: 14px 0 14px 24px;
+            }
+        }
+    }
+}
+
+.video-card-media {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    padding: 0;
+    border: 0;
+    border-radius: 16px;
+    background: #111;
+    overflow: hidden;
+    text-align: left;
+    color: inherit;
+    cursor: pointer;
+
+    &:focus-visible {
+        outline: 2px solid var(--primary);
+        outline-offset: 4px;
+    }
+}
+
+.video-card-img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; // taglia le bande nere di hqdefault
+    transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.video-card-media:hover .video-card-img,
+.video-card-media:focus-visible .video-card-img {
+    transform: scale(1.04);
+}
+
+.video-card-shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0) 70%);
+    pointer-events: none;
+}
+
+.video-card-info {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 24px;
+    color: var(--white);
+    pointer-events: none;
+}
+
+.video-card-num {
+    font-size: 40px;
+    line-height: 1;
+    font-weight: 550;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--white-50);
+}
+
+.video-card-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--primary);
+    font-size: 12px;
+    line-height: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+
+    &::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background-color: currentColor;
+    }
+}
+
+.video-card-title {
+    font-size: 24px;
+    line-height: 1.15;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    color: var(--white);
+}
+
+.video-card-meta {
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--white-64);
+}
+
+.video-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.12);
+    border: 1px solid var(--white-16);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    transform: translate(-50%, -50%) scale(1);
+    pointer-events: none;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+
+    // Triangolo play disegnato in CSS
+    &::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-35%, -50%);
+        border-style: solid;
+        border-width: 10px 0 10px 17px;
+        border-color: transparent transparent transparent var(--white);
+        transition: border-color 0.3s ease;
+    }
+}
+
+.video-card-media:hover .video-play,
+.video-card-media:focus-visible .video-play {
+    background-color: var(--primary);
+    transform: translate(-50%, -50%) scale(1.08);
+
+    &::after {
+        border-left-color: var(--black);
+    }
+}
+
+.video-badge {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background-color: rgba(0, 0, 0, 0.7);
+    color: var(--white);
+    text-transform: uppercase;
+    font-size: 12px;
+    line-height: 16px;
+    pointer-events: none;
+}
+
+/* Video in arrivo */
+.video-card.is-soon {
+    .video-card-media {
+        cursor: default;
+    }
+
+    .video-card-img {
+        filter: grayscale(1);
+        opacity: 0.5;
+    }
+
+    .video-card-media:hover .video-card-img,
+    .video-card-media:focus-visible .video-card-img {
+        transform: none;
+    }
+
+    .video-play {
+        display: none;
+    }
+}
+
+/* Comparsa allo scroll */
+.video-reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+
+    &.is-visible {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.video-grid .video-reveal:nth-child(even) {
+    transition-delay: 0.1s;
+}
+
+/* ---------- Modale video ---------- */
+.video-modal {
+    .modal-dialog {
+        max-width: 1100px;
+    }
+
+    .video-modal-content {
+        background-color: #0a0a0a;
+        border: 1px solid var(--white-16);
+        border-radius: 16px;
+        box-shadow: none;
+        color: var(--white);
+        overflow: hidden;
+    }
+
+    .video-modal-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 16px 24px;
+    }
+
+    .video-modal-title {
+        color: var(--white);
+        margin: 0;
+    }
+
+    .video-modal-close {
+        background: none;
+        border: 0;
+        padding: 4px 0;
+        color: var(--white);
+        cursor: pointer;
+        flex-shrink: 0;
+
+        &:hover {
+            color: var(--primary);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 4px;
+        }
+    }
+
+    .video-modal-frame {
+        aspect-ratio: 16 / 9;
+        background-color: var(--black);
+
+        iframe {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+    }
+}
+
+body:has(.video-modal.show) .modal-backdrop.show {
+    opacity: 0.85;
+    background-color: #000;
+}
+
+
+/* ---------- Voce di menu attiva ---------- */
+.nav-menu-main .item-link.active,
+.mb-menu-link.active {
+    color: var(--primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .video-reveal,
+    .video-reveal.is-visible {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .video-card-img,
+    .video-play,
+    .video-filter,
+    .video-filter::after {
+        transition: none;
+    }
+
+    .video-card-media:hover .video-card-img,
+    .video-card-media:focus-visible .video-card-img,
+    .video-card-media:hover .video-play,
+    .video-card-media:focus-visible .video-play {
+        transform: none;
+    }
+
+    .video-card-media:hover .video-play,
+    .video-card-media:focus-visible .video-play {
+        transform: translate(-50%, -50%);
+    }
+}

@@ -1,0 +1,314 @@
+@use "../../abstracts/index" as *;
+
+/* ---------- Pagina Bio / Press kit (bio.html) ---------- */
+
+/* Testata: riusa .video-hero*, solo un po' più bassa */
+.page-hero--bio {
+    min-height: max(60vh, 480px);
+
+    @include res(md) {
+        min-height: 0;
+    }
+}
+
+/* Blocco sezione */
+.bio-block {
+    padding: 120px 0;
+
+    + .bio-block {
+        border-top: 1px solid var(--white-16);
+    }
+
+    @include res(xxl) {
+        padding: 80px 0;
+    }
+
+    @include res(lg) {
+        padding: 60px 0;
+    }
+}
+
+.bio-block-title {
+    font-size: clamp(40px, 5vw, 72px);
+    font-weight: 550;
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+    margin-bottom: 48px;
+}
+
+.bio-block-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 16px 40px;
+    margin-bottom: 48px;
+
+    .bio-block-title {
+        margin-bottom: 0;
+    }
+}
+
+.bio-block-sub {
+    color: var(--white-64);
+    margin: 0;
+}
+
+/* Intro: foto + testo */
+.bio-intro-grid {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: 100px;
+    align-items: start;
+
+    @include res(xxl) {
+        gap: 60px;
+    }
+
+    @include res(lg) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.bio-photo {
+    margin: 0;
+
+    img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 4 / 5;
+        object-fit: cover;
+        border-radius: 16px;
+        filter: grayscale(100%);
+    }
+
+    @include res(lg, min) {
+        position: sticky;
+        top: 120px;
+    }
+}
+
+.bio-photo-credit {
+    margin-top: 12px;
+    color: var(--white-50);
+}
+
+.bio-kicker {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    color: var(--white-64);
+
+    &::before {
+        content: "";
+        flex: none;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background-color: var(--primary);
+    }
+}
+
+.bio-lead {
+    font-size: clamp(28px, 3vw, 44px);
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    color: #fff;
+    margin: 24px 0 40px;
+}
+
+.bio-body p {
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--white-64);
+    max-width: 640px;
+    margin: 0 0 20px;
+
+    &:last-child {
+        margin-bottom: 0;
+    }
+}
+
+/* Citazione */
+.bio-quote {
+    text-align: center;
+}
+
+.bio-quote-text {
+    font-size: clamp(32px, 4.5vw, 64px);
+    line-height: 1.15;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.bio-quote-source {
+    margin: 24px 0 0;
+    color: var(--white-64);
+}
+
+/* Tappe */
+.bio-timeline-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.bio-timeline-item {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 16px 24px;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--white-16);
+
+    &:first-child {
+        border-top: 1px solid var(--white-16);
+    }
+
+    @include res(sm) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.bio-timeline-year {
+    font-size: 40px;
+    font-weight: 600;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--white-50);
+    transition: color 0.3s ease, -webkit-text-stroke-color 0.3s ease;
+}
+
+.bio-timeline-item:hover .bio-timeline-year {
+    color: var(--primary);
+    -webkit-text-stroke-color: var(--primary);
+}
+
+.bio-timeline-name {
+    font-size: 24px;
+    font-weight: 500;
+    margin: 0 0 6px;
+}
+
+.bio-timeline-desc {
+    color: var(--white-64);
+    margin: 0;
+}
+
+/* Press kit */
+.press-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    @include res(lg) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include res(sm) {
+        grid-template-columns: 1fr;
+    }
+
+    > li {
+        display: flex;
+    }
+}
+
+.press-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    width: 100%;
+    min-height: 220px;
+    padding: 28px;
+    border: 1px solid var(--white-16);
+    border-radius: 16px;
+    color: #fff;
+    transition: border-color 0.3s ease, transform 0.3s ease;
+
+    &:hover {
+        border-color: var(--primary);
+        transform: translateY(-4px);
+
+        .press-card-action {
+            color: var(--primary);
+        }
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--primary);
+        outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: border-color 0.3s ease;
+
+        &:hover {
+            transform: none;
+        }
+    }
+}
+
+.press-card-type {
+    padding: 4px 10px;
+    border: 1px solid var(--white-16);
+    border-radius: 999px;
+    line-height: 1.2;
+}
+
+.press-card-title {
+    font-size: 24px;
+    line-height: 1.2;
+    font-weight: 500;
+}
+
+.press-card-meta {
+    font-size: 14px;
+    color: var(--white-64);
+}
+
+.press-card-action {
+    margin-top: auto;
+    transition: color 0.3s ease;
+}
+
+/* Contatti */
+.bio-contacts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-bottom: 48px;
+
+    @include res(md) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.bio-contact-role {
+    margin: 0 0 8px;
+    color: var(--white-64);
+}
+
+.bio-contact-mail {
+    font-size: clamp(20px, 2vw, 28px);
+    word-break: break-word;
+    transition: color 0.3s ease;
+
+    &:hover {
+        color: var(--primary);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bio-timeline-year,
+    .bio-contact-mail,
+    .press-card-action {
+        transition: none;
+    }
+}
