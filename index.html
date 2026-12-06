@@ -153,180 +153,56 @@ SERVICE disattivata -->
         </div>
         <!-- /Hero Banner -->
         <!-- Musica -->
-        <div class="section-selected-work flat-spacing pb-0" id="workScroll">
-            <div class="bg-img effectFade fadeUp">
-                <img loading="lazy" width="1440" height="720" src="assets/images/item/mountain.png" alt="">
-            </div>
-            <div class="content-wrap-1 wrap-list-btn">
-                <div class="container">
-                    <div class="row">
-                        <div class="col-md-4">
-                            <div class="col-left mb-md-0">
-                                <p class="mini-title text-caption text-white-64 effectFade fadeUp">
-                                    USCITE
-                                </p>
-                                <div class="position-relative effectFade fadeUp no-div">
-                                    <div class="slick-nav">
-                                        <!-- Clone 1 -->
-                                        <div>
-                                            <p class="text-slide text-display-2 fw-semibold">Notte Lunga</p>
-                                        </div>
-                                        <div>
-                                            <p class="text-slide text-display-2 fw-semibold">Controluce</p>
-                                        </div>
-                                        <div>
-                                            <p class="text-slide text-display-2 fw-semibold">Prima dell’alba</p>
-                                        </div>
-                                        <!-- Clone 2 -->
-                                        <div>
-                                            <p class="text-slide text-display-2 fw-semibold">Notte Lunga</p>
-                                        </div>
-                                        <div>
-                                            <p class="text-slide text-display-2 fw-semibold">Controluce</p>
-                                        </div>
-                                        <div>
-                                            <p class="text-slide text-display-2 fw-semibold">Prima dell’alba</p>
-                                        </div>
-                                    </div>
-                                    <div class="image-award">
-                                        <img loading="lazy" width="80" height="80" src="assets/images/item/award.svg" alt="">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-8">
-                            <div class="col-right">
-                                <div class="slick-for">
-                                    <!-- Clone 1 -->
-                                    <div>
-                                        <div class="image effectFade fadeZoom">
-                                            <img src="assets/images/section/work-1.jpg" alt="Copertina di “Notte Lunga”, singolo di DONPERØ">
-                                        </div>
-                                    </div>
-                                    <div>
-                                        <div class="image">
-                                            <img src="assets/images/section/work-2.jpg" alt="Copertina di “Controluce”, EP di DONPERØ">
-                                        </div>
-                                    </div>
-                                    <div>
-                                        <div class="image">
-                                            <img src="assets/images/section/work-3.jpg" alt="Copertina di “Prima dell’alba”, album di DONPERØ">
-                                        </div>
-                                    </div>
-                                    <!-- Clone 2 -->
-                                    <div>
-                                        <div class="image">
-                                            <img src="assets/images/section/work-1.jpg" alt="Copertina di “Notte Lunga”, singolo di DONPERØ">
-                                        </div>
-                                    </div>
-                                    <div>
-                                        <div class="image">
-                                            <img src="assets/images/section/work-2.jpg" alt="Copertina di “Controluce”, EP di DONPERØ">
-                                        </div>
-                                    </div>
-                                    <div>
-                                        <div class="image">
-                                            <img src="assets/images/section/work-3.jpg" alt="Copertina di “Prima dell’alba”, album di DONPERØ">
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+        <section class="section-music flat-spacing" id="workScroll">
+            <div class="container">
+                <div class="music-head">
+                    <h2 class="music-title effectFade fadeUp">Musica</h2>
+                    <p class="music-count text-caption">03 USCITE</p>
                 </div>
+                <!-- SEGNAPOSTO USCITE: una <li class="music-item"> per uscita, dalla più recente.
+                     href = link all'ascolto (es. Spotify o link unico tipo linktr.ee);
+                     img = copertina quadrata (WebP, almeno 1200x1200) in assets/images/covers/;
+                     aggiorna anche il numero in .music-count. -->
+                <ul class="music-grid">
+                    <li class="music-item effectFade fadeUp">
+                        <a class="music-card" href="#" target="_blank" rel="noopener" aria-label="Ascolta il singolo “Notte Lunga” (2026)">
+                            <span class="music-cover">
+                                <img src="assets/images/placeholder/copertina.svg" width="600" height="600" alt="" loading="lazy">
+                                <span class="music-play" aria-hidden="true"></span>
+                            </span>
+                            <span class="music-info">
+                                <span class="music-name">Notte Lunga</span>
+                                <span class="music-meta text-caption">SINGOLO · 2026</span>
+                            </span>
+                        </a>
+                    </li>
+                    <li class="music-item effectFade fadeUp">
+                        <a class="music-card" href="#" target="_blank" rel="noopener" aria-label="Ascolta l’EP “Controluce” (2025)">
+                            <span class="music-cover">
+                                <img src="assets/images/placeholder/copertina.svg" width="600" height="600" alt="" loading="lazy">
+                                <span class="music-play" aria-hidden="true"></span>
+                            </span>
+                            <span class="music-info">
+                                <span class="music-name">Controluce</span>
+                                <span class="music-meta text-caption">EP · 2025</span>
+                            </span>
+                        </a>
+                    </li>
+                    <li class="music-item effectFade fadeUp">
+                        <a class="music-card" href="#" target="_blank" rel="noopener" aria-label="Ascolta l’album “Prima dell’alba” (2024)">
+                            <span class="music-cover">
+                                <img src="assets/images/placeholder/copertina.svg" width="600" height="600" alt="" loading="lazy">
+                                <span class="music-play" aria-hidden="true"></span>
+                            </span>
+                            <span class="music-info">
+                                <span class="music-name">Prima dell’alba</span>
+                                <span class="music-meta text-caption">ALBUM · 2024</span>
+                            </span>
+                        </a>
+                    </li>
+                </ul>
             </div>
-            <div class="content-wrap-2">
-                <div class="container position-relative z-5">
-                    <div class="row">
-                        <div class="col-md-4">
-                            <ul class="work-tag">
-                                <!-- Clone 1 -->
-                                <li>
-                                    <div class="group-btn">
-                                        <a href="#" class="tf-btn style-2" aria-label="Ascolta il singolo “Notte Lunga”">
-                                            SINGOLO
-                                        </a>
-                                        <a href="#" class="tf-btn style-2" aria-label="Ascolta il singolo “Notte Lunga”">
-                                            2026
-                                        </a>
-                                    </div>
-                                </li>
-                                <li>
-                                    <div class="group-btn">
-                                        <a href="#" class="tf-btn style-2" aria-label="Ascolta l’EP “Controluce”">
-                                            EP
-                                        </a>
-                                        <a href="#" class="tf-btn style-2" aria-label="Ascolta l’EP “Controluce”">
-                                            2025
-                                        </a>
-                                    </div>
-                                </li>
-                                <li>
-                                    <div class="group-btn">
-                                        <a href="#" class="tf-btn style-2" aria-label="Ascolta l’album “Prima dell’alba”">
-                                            ALBUM
-                                        </a>
-                                        <a href="#" class="tf-btn style-2" aria-label="Ascolta l’album “Prima dell’alba”">
-                                            2024
-                                        </a>
-                                    </div>
-                                </li>
-                                <!-- Clone 2 -->
-                                <li>
-                                    <div class="group-btn">
-                                        <a href="#" class="tf-btn style-2" aria-label="Ascolta il singolo “Notte Lunga”">
-                                            SINGOLO
-                                        </a>
-                                        <a href="#" class="tf-btn style-2" aria-label="Ascolta il singolo “Notte Lunga”">
-                                            2026
-                                        </a>
-                                    </div>
-                                </li>
-                                <li>
-                                    <div class="group-btn">
-                                        <a href="#" class="tf-btn style-2" aria-label="Ascolta l’EP “Controluce”">
-                                            EP
-                                        </a>
-                                        <a href="#" class="tf-btn style-2" aria-label="Ascolta l’EP “Controluce”">
-                                            2025
-                                        </a>
-                                    </div>
-                                </li>
-                                <li>
-                                    <div class="group-btn">
-                                        <a href="#" class="tf-btn style-2" aria-label="Ascolta l’album “Prima dell’alba”">
-                                            ALBUM
-                                        </a>
-                                        <a href="#" class="tf-btn style-2" aria-label="Ascolta l’album “Prima dell’alba”">
-                                            2024
-                                        </a>
-                                    </div>
-                                </li>
-                            </ul>
-                        </div>
-                        <div class="col-6 col-md-4">
-                            <div class="group-btn-slider">
-                                <div class="btn-nav-swiper cs-pointer text-caption fw-medium link nav-prev-swiper">
-                                    <i class="icon icon-arrow-long-left"></i>
-                                    PREV
-                                </div>
-                                <div class="btn-nav-swiper cs-pointer text-caption fw-medium link nav-next-swiper">
-                                    NEXT
-                                    <i class="icon icon-arrow-long-right"></i>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-6 col-md-4">
-                            <div class="col-right">
-                                <p class="text-display-2 letter-space--3 fw-semibold">
-                                    20<span class="text-primary">26</span>
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+        </section>
         <!-- /Musica -->
         <!-- Service -->
 <!-- SERVICE disattivata (riattivare togliendo questo commento)
