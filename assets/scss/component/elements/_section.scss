@@ -2164,3 +2164,20 @@
         }
     }
 }
+
+// Hero: senza la scritta grande e senza la riga in alto, ruoli (sinistra) e testo +
+// pulsante (destra) stanno in basso, lasciando libero il logo al centro del video.
+.section-hero-v1 {
+    .col-left,
+    .col-right {
+        justify-content: flex-end;
+    }
+
+    .col-left .tf-list {
+        margin-bottom: 0;
+    }
+
+    .col-right .desc {
+        margin-bottom: 24px;
+    }
+}

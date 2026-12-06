@@ -5633,6 +5633,17 @@ button.animate-btn::after,
   }
 }
 
+.section-hero-v1 .col-left,
+.section-hero-v1 .col-right {
+  justify-content: flex-end;
+}
+.section-hero-v1 .col-left .tf-list {
+  margin-bottom: 0;
+}
+.section-hero-v1 .col-right .desc {
+  margin-bottom: 24px;
+}
+
 .sw-dot-default {
   margin-top: 24px;
   display: inline-flex;
