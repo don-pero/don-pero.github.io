@@ -177,6 +177,7 @@
             gain = ctx.createGain(); gain.gain.value = 0;
             src.connect(hp); hp.connect(lp); lp.connect(gain); gain.connect(ctx.destination);
             src.start();
+            ctx.onstatechange = function () { if (ctx.state === "running" && unlocked) stopListening(); };
         }
         function wanted() {
             return enabled && unlocked && inView && !document.hidden && !tv.classList.contains("is-playing");
@@ -203,17 +204,22 @@
             btn.setAttribute("aria-pressed", enabled ? "true" : "false");
             btn.textContent = enabled ? "AUDIO ON" : "AUDIO OFF";
         }
+        // Sblocco audio. WebKit (Safari e Chrome su iPhone) concede l'audio solo su
+        // touchend/click/keydown, non su touchstart/pointerdown: si riprova a ogni gesto
+        // e si smette di ascoltare solo quando il contesto audio è davvero "running".
+        var GESTURES = ["pointerdown", "touchend", "click", "keydown"];
         function unlock() {
-            if (unlocked) return;
             unlocked = true;
-            document.removeEventListener("pointerdown", unlock, true);
-            document.removeEventListener("touchend", unlock, true);
-            document.removeEventListener("keydown", unlock, true);
             sync();
+            if (ctx && ctx.state === "running") stopListening();
         }
-        document.addEventListener("pointerdown", unlock, true);
-        document.addEventListener("touchend", unlock, true);
-        document.addEventListener("keydown", unlock, true);
+        function stopListening() {
+            GESTURES.forEach(function (ev) { document.removeEventListener(ev, unlock, true); });
+        }
+        GESTURES.forEach(function (ev) { document.addEventListener(ev, unlock, true); });
+        // iPhone: senza questo il suono generato dalla pagina tace col tasto silenzioso
+        // (iOS 17+ / Safari 16.4+; ignorato dagli altri browser).
+        try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}
         // Arrivando da un'altra pagina del sito il browser spesso permette già l'audio
         // (l'utente ha interagito col sito): prova a partire subito, senza aspettare un clic.
         // Se il browser lo blocca il contesto resta "suspended" e si attende il primo gesto.

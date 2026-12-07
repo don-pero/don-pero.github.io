@@ -3994,6 +3994,7 @@ button.animate-btn::after,
   inset: 0;
   background-color: #000000;
   opacity: 0.18;
+  pointer-events: none;
 }
 .section-hero-v1 .content-wrap {
   width: 100%;

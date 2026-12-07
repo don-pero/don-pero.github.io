@@ -75,6 +75,7 @@
             inset: 0;
             background-color: #000000;
             opacity: 0.18;
+            pointer-events: none; // il tocco deve arrivare al video (play di iOS)
         }
     }
 

@@ -711,26 +711,31 @@
         animateBox();
     };
 
-    // iPhone (risparmio energetico, policy di autoplay): se il video di sfondo non parte
-    // da solo, riprova al primo tocco/clic sulla pagina.
+    // iPhone/iPad (Safari e Chrome usano WebKit): se il video di sfondo non parte da solo
+    // (risparmio energetico, policy di autoplay) riprova a ogni gesto dell'utente finché
+    // non gira. WebKit concede l'avvio solo su touchend/click/keydown, non su touchstart.
     var ensureVideosPlay = () => {
         var vids = Array.prototype.slice.call(document.querySelectorAll("video[autoplay]"));
         if (!vids.length) return;
-        var tryPlay = () => vids.forEach((v) => {
-            v.muted = true;
-            if (v.paused) {
-                var p = v.play();
-                if (p && p.catch) p.catch(() => {});
-            }
-        });
-        tryPlay();
-        var onGesture = () => {
-            tryPlay();
-            document.removeEventListener("touchstart", onGesture, true);
-            document.removeEventListener("pointerdown", onGesture, true);
+        var events = ["touchend", "click", "keydown"];
+        var tryPlay = () => {
+            vids.forEach((v) => {
+                v.muted = true;
+                v.setAttribute("muted", "");
+                if (v.paused) {
+                    var p = v.play();
+                    if (p && p.catch) p.catch(() => {});
+                }
+            });
         };
-        document.addEventListener("touchstart", onGesture, { capture: true, passive: true });
-        document.addEventListener("pointerdown", onGesture, true);
+        var onGesture = () => tryPlay();
+        var stop = () => events.forEach((e) => document.removeEventListener(e, onGesture, true));
+        // smette di ascoltare solo quando tutti i video stanno davvero girando
+        vids.forEach((v) => v.addEventListener("playing", () => {
+            if (vids.every((x) => !x.paused)) stop();
+        }));
+        events.forEach((e) => document.addEventListener(e, onGesture, true));
+        tryPlay();
     };
 
     $(function () {
