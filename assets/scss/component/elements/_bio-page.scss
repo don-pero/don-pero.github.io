@@ -135,48 +135,11 @@
     margin: 0;
 }
 
-/* 2. Intro: foto sticky + testo */
-.bio-intro-grid {
-    display: grid;
-    grid-template-columns: 5fr 7fr;
-    gap: 120px;
-    align-items: start;
-
-    @include res(xxl) {
-        gap: 64px;
-    }
-
-    @include res(lg) {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 48px;
-    }
-}
-
+/* 2. Intro "Chi è": colonna di lettura unica e centrata (stile articolo) */
 .bio-text {
     min-width: 0;
-}
-
-.bio-photo {
-    margin: 0;
-
-    img {
-        display: block;
-        width: 100%;
-        height: auto;
-        aspect-ratio: 4 / 5;
-        object-fit: cover;
-        border-radius: 16px;
-    }
-
-    @include res(lg, min) {
-        position: sticky;
-        top: 120px;
-    }
-}
-
-.bio-photo-credit {
-    margin-top: 12px;
-    color: var(--white-50);
+    max-width: 760px;
+    margin-inline: auto;
 }
 
 .bio-lead {
@@ -184,6 +147,7 @@
     font-weight: 500;
     line-height: 1.2;
     letter-spacing: -0.03em;
+    text-wrap: balance;
     margin: 24px 0 40px;
 }
 
@@ -191,7 +155,6 @@
     font-size: 18px;
     line-height: 1.6;
     color: var(--white-64);
-    max-width: 60ch;
     margin: 0 0 20px;
 
     &:last-child {
@@ -201,7 +164,13 @@
 
 .bio-facts {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    // da md: ogni scheda larga quanto il suo testo (niente a capo), distribuite sulla riga
+    @include res(md, min) {
+        grid-template-columns: repeat(3, max-content);
+        justify-content: space-between;
+    }
     gap: 24px 32px;
     margin: 56px 0 0;
 

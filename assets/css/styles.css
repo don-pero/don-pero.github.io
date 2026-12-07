@@ -1400,7 +1400,22 @@ header.header-sticky {
 .nav-menu-main {
   display: flex;
   align-items: center;
-  gap: 21px;
+  gap: 36px;
+}
+.nav-menu-main .item-link {
+  gap: 5px;
+  font-size: 15px;
+  line-height: 20px;
+  letter-spacing: 0.02em;
+}
+.nav-menu-main .item-link span {
+  font-size: 10px;
+  line-height: 14px;
+}
+@media (max-width: 991px) {
+  .nav-menu-main {
+    gap: 24px;
+  }
 }
 
 .box-nav-icon {
@@ -8263,50 +8278,11 @@ button.animate-btn::after,
   margin: 0;
 }
 
-/* 2. Intro: foto sticky + testo */
-.bio-intro-grid {
-  display: grid;
-  grid-template-columns: 5fr 7fr;
-  gap: 120px;
-  align-items: start;
-}
-@media (max-width: 1439px) {
-  .bio-intro-grid {
-    gap: 64px;
-  }
-}
-@media (max-width: 991px) {
-  .bio-intro-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 48px;
-  }
-}
-
+/* 2. Intro "Chi è": colonna di lettura unica e centrata (stile articolo) */
 .bio-text {
   min-width: 0;
-}
-
-.bio-photo {
-  margin: 0;
-}
-.bio-photo img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4/5;
-  object-fit: cover;
-  border-radius: 16px;
-}
-@media (min-width: 992px) {
-  .bio-photo {
-    position: sticky;
-    top: 120px;
-  }
-}
-
-.bio-photo-credit {
-  margin-top: 12px;
-  color: var(--white-50);
+  max-width: 760px;
+  margin-inline: auto;
 }
 
 .bio-lead {
@@ -8314,6 +8290,7 @@ button.animate-btn::after,
   font-weight: 500;
   line-height: 1.2;
   letter-spacing: -0.03em;
+  text-wrap: balance;
   margin: 24px 0 40px;
 }
 
@@ -8321,7 +8298,6 @@ button.animate-btn::after,
   font-size: 18px;
   line-height: 1.6;
   color: var(--white-64);
-  max-width: 60ch;
   margin: 0 0 20px;
 }
 .bio-body p:last-child {
@@ -8330,7 +8306,15 @@ button.animate-btn::after,
 
 .bio-facts {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (min-width: 768px) {
+  .bio-facts {
+    grid-template-columns: repeat(3, max-content);
+    justify-content: space-between;
+  }
+}
+.bio-facts {
   gap: 24px 32px;
   margin: 56px 0 0;
 }
