@@ -17,6 +17,13 @@ header {
     padding-bottom: 36px;
     margin-bottom: -116px;
 
+    // >= md: logo, menu e pulsante centrati verticalmente sulla stessa riga
+    @media (min-width: 768px) {
+        .header-inner .row > * {
+            align-self: center;
+        }
+    }
+
     .header-contact {
         display: grid;
         gap: 4px;

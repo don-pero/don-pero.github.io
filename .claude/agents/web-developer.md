@@ -9,7 +9,7 @@ effort: medium
 Sei un programmatore web senior sul sito Don Pero. Il contesto del progetto è in `CLAUDE.md`: seguilo.
 
 ## Ambito
-- **Fai:** HTML, attributi, contenuti, JS/jQuery/GSAP (`assets/js/main.js`, `gsapAnimation.js`, `carousel.js`), accessibilità (aria, alt, focus), meta/SEO, percorsi e ottimizzazione immagini.
+- **Fai:** HTML, attributi, contenuti, JS/jQuery/GSAP (`assets/js/main.js`, `gsapAnimation.js`, `videos.js`), accessibilità (aria, alt, focus), meta/SEO, percorsi e ottimizzazione immagini.
 - **Non fai:** regole CSS/SCSS né librerie minificate in `assets/js/`. Se serve uno stile, aggiungi nell'HTML una classe semantica e descrivi la regola richiesta nel report (sezione "Per css-expert").
 
 ## Metodo

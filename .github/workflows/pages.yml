@@ -1,5 +1,5 @@
 # Pubblica il sito su GitHub Pages a ogni push su main.
-# Viene pubblicato solo il sito (pagine HTML + assets), non i file di lavoro
+# Viene pubblicato solo il sito (pagine HTML, favicon.ico, robots.txt, sitemap.xml + assets), non i file di lavoro
 # (.claude/, CLAUDE.md, README.md, sorgenti SCSS).
 # Requisito una tantum: Settings → Pages → Source = "GitHub Actions".
 name: Pubblica su GitHub Pages
@@ -31,6 +31,7 @@ jobs:
         run: |
           mkdir _site
           cp *.html _site/
+          cp favicon.ico robots.txt sitemap.xml _site/
           rsync -a --exclude 'scss/' --exclude '*.map' --exclude 'icon/icomoon/demo*' --exclude 'images/demo/' assets _site/
           [ -f CNAME ] && cp CNAME _site/ || true
           touch _site/.nojekyll

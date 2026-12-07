@@ -39,18 +39,21 @@ segnaposto=$(grep -c 'href="#"' ./*.html | grep -v ':0$' | sed 's#^\./##' | tr '
 demo=$(grep -l -iE 'davies@gmail\.com|Personal Portfolio HTML Template' ./*.html 2>/dev/null | sed 's#^\./##' | tr '\n' ' ')
 [ -n "$demo" ] && echo "INFO: testi demo del template ancora presenti in → $demo"
 
-# Validazione elenco video (assets/js/videos-data.js): sintassi, titolo, link YouTube
+# Validazione elenco video (assets/js/videos-data.js): sintassi, titolo, link YouTube/Instagram
 if [ -f assets/js/videos-data.js ] && command -v node >/dev/null 2>&1; then
   node -e '
 const fs=require("fs"),vm=require("vm");
-const {extractYouTubeId}=require("./assets/js/videos.js");
+const {parseVideoLink}=require("./assets/js/videos.js");
 const ctx={};vm.createContext(ctx);
 try{vm.runInContext(fs.readFileSync("assets/js/videos-data.js","utf8")+";this.V=VIDEO;",ctx);}catch(e){console.log("ERRORE videos-data.js: "+e.message);process.exit(0);}
 let bad=0;
 (ctx.V||[]).forEach((v,i)=>{
   if(!v.titolo){console.log("VIDEO #"+(i+1)+": titolo mancante");bad=1;}
-  if(v.youtube&&!extractYouTubeId(v.youtube)){console.log("VIDEO #"+(i+1)+" ("+v.titolo+"): link YouTube non valido");bad=1;}
-  if(v.tipo&&!["Videoclip","Live","Studio session"].includes(v.tipo)){console.log("VIDEO #"+(i+1)+": tipo non valido ("+v.tipo+")");bad=1;}
+  const L=v.link||v.youtube;if(L&&!parseVideoLink(L)){console.log("VIDEO #"+(i+1)+" ("+v.titolo+"): link non valido (YouTube o Instagram)");bad=1;}
+  var FILTRI=(require("fs").readFileSync("video.html","utf8").match(/data-filter="([^"]+)"/g)||[]).map(function(x){return x.slice(13,-1);}); if(v.tipo&&FILTRI.indexOf(v.tipo)<0){console.log("VIDEO #"+(i+1)+": tipo \""+v.tipo+"\" senza pulsante filtro in video.html");bad=1;}
+  const P=L&&parseVideoLink(L);if(P&&P.source==="file"&&!fs.existsSync(P.src)){console.log("VIDEO #"+(i+1)+" ("+v.titolo+"): file non trovato ("+P.src+")");bad=1;}
+  if(v.scaletta&&(!Array.isArray(v.scaletta)||v.scaletta.some(function(t){return !t||!t.brano;}))){console.log("VIDEO #"+(i+1)+" ("+v.titolo+"): scaletta non valida (serve un elenco di { artista, brano })");bad=1;}
+  if(v.copertina&&!fs.existsSync(v.copertina)){console.log("VIDEO #"+(i+1)+" ("+v.titolo+"): copertina non trovata ("+v.copertina+")");bad=1;}
 });
 if(!bad)console.log("OK: videos-data.js valido ("+(ctx.V||[]).length+" video)");
 '

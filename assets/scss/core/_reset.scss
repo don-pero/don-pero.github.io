@@ -113,7 +113,12 @@ section {
 
 html {
     margin-right: 0 !important;
-    scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
 }
 
 * {
@@ -245,10 +250,22 @@ a {
     font-family: $font-main;
     color: var(--text);
 
-    &:focus,
+    &:focus:not(:focus-visible),
     &:hover {
         outline: 0;
     }
+}
+
+/* Focus da tastiera visibile ovunque */
+:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+/* Link segnaposto disattivati: non cliccabili, aspetto invariato */
+a[aria-disabled="true"] {
+    pointer-events: none;
+    cursor: default;
 }
 
 p {

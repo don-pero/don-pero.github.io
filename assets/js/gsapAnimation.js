@@ -147,7 +147,7 @@
         const container = document.querySelector(".stack-element-2");
         if (!container) return;
 
-        gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
+        gsap.registerPlugin(ScrollTrigger);
 
         ScrollTrigger.getAll().forEach((st) => st.kill());
 
@@ -338,9 +338,14 @@
                 });
             }
 
-            $(window).on("load", function () {
+            // Con jQuery 3 il ready e' asincrono: su pagine leggere "load" puo' essere gia' scattato.
+            if (document.readyState === "complete") {
                 animateBars();
-            });
+            } else {
+                $(window).on("load", function () {
+                    animateBars();
+                });
+            }
         } else {
             runAnimations();
         }
@@ -678,7 +683,22 @@
         $(window).on("resize", debounce(checkAndInit, 300));
     };
 
+    // Riduzione movimento: niente animazioni d'ingresso, elementi subito visibili,
+    // video di sfondo in pausa (resta il poster).
+    var prefersReducedMotion = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    var pauseBackgroundVideos = () => {
+        document.querySelectorAll("video[autoplay]").forEach((v) => {
+            v.removeAttribute("autoplay");
+            v.pause();
+        });
+    };
+
     var runAnimations = () => {
+        if (prefersReducedMotion()) {
+            pauseBackgroundVideos();
+            return;
+        }
         serviceScroll();
         stackElement();
         scrollSmooth();
@@ -691,19 +711,7 @@
     };
 
     $(function () {
+        if (prefersReducedMotion()) pauseBackgroundVideos();
         loader();
-    });
-
-    $(window).on("load", function () {
-        const hash = window.location.hash;
-        if (hash && $(hash).length) {
-            setTimeout(() => {
-                gsap.to(window, {
-                    duration: 1,
-                    scrollTo: hash,
-                    ease: "power2.out",
-                });
-            }, 800);
-        }
     });
 })(jQuery);

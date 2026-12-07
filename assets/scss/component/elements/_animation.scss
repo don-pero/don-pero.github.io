@@ -272,3 +272,26 @@
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
 }
+
+/* Riduzione movimento: elementi d'ingresso visibili, senza transizioni */
+@media (prefers-reduced-motion: reduce) {
+    .effectFade,
+    .effectFadeUp,
+    .effectFadeRight,
+    .effectFadeLeft,
+    .effectFadeZoom,
+    .effectFadeRotateX,
+    .fadeUp,
+    .fadeRight,
+    .fadeZoom,
+    .fadeRotateX,
+    .scroll-fadeZoom,
+    .textFadeUp,
+    .textFadeUp2,
+    .textFadeUp3 {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+        will-change: auto;
+    }
+}

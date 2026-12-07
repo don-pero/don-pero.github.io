@@ -1,55 +1,72 @@
 @use "../../abstracts/index" as *;
 
-/* ---------- Pagina galleria video (video.html): in evidenza + griglia ---------- */
+/* ---------- Pagina Video (video.html): "TV a canali" ---------- */
 
-/* Testata con video di sfondo */
-.video-hero {
+.tv-section {
     position: relative;
-    isolation: isolate;
-    display: flex;
-    align-items: flex-end;
-    min-height: max(70vh, 520px);
     // L'header è sovrapposto (margin-bottom negativo): spazio sopra
-    padding: 160px 0 40px;
+    padding: 150px 0 100px;
     background-color: #000;
-    overflow: hidden;
+    overflow-x: clip;
+
+    // Alone verde molto tenue dietro la TV
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+            ellipse 60% 50% at 35% 55%,
+            color-mix(in srgb, var(--primary) 10%, transparent),
+            transparent 70%
+        );
+        pointer-events: none;
+    }
 
     > .container {
         position: relative;
-        z-index: 1;
     }
 
     @include res(md) {
-        min-height: 0;
-        padding: 128px 0 32px;
+        padding: 110px 0 60px;
     }
 }
 
-.video-hero-bg {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background-color: #000;
+/* Barra superiore: back, titolo, filtri */
+.tv-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 32px;
+    margin-bottom: 32px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--white-16);
 
-    video {
-        display: block;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
+    // mobile: riga 1 back (sx) + audio (dx), riga 2 titolo, riga 3 filtri
+    @include res(md) {
+        gap: 12px 16px;
+
+        .tv-back {
+            order: 1;
+        }
+
+        .tv-sound {
+            order: 2;
+            margin-left: auto;
+        }
+
+        .tv-title {
+            order: 3;
+            flex: 0 0 100%;
+        }
+
+        .video-filters {
+            order: 4;
+            flex: 0 0 100%;
+        }
     }
 }
 
-.video-hero-overlay {
-    position: absolute;
-    inset: 0;
-    background:
-        linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0) 70%),
-        rgba(0, 0, 0, 0.55);
-}
-
-.video-back {
-    display: inline-block;
-    margin-bottom: 24px;
+.tv-back {
     color: var(--white-64);
     transition: color 0.3s ease;
 
@@ -59,42 +76,27 @@
     }
 }
 
-.video-hero-head {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 24px;
-    flex-wrap: wrap;
-}
-
-.video-hero-title {
+.tv-title {
     margin: 0;
     color: var(--white);
-    font-size: clamp(64px, 12vw, 176px);
-    line-height: 0.9;
-    font-weight: 550;
-    letter-spacing: -0.06em;
+    font-weight: 500;
+    letter-spacing: 0.08em;
 }
 
-.video-count {
-    margin: 0 0 8px;
+.tv-count {
     color: var(--white-64);
 }
 
-.video-subtitle {
-    margin-top: 16px;
-    max-width: 520px;
-    color: var(--white-64);
-}
-
-/* Filtri come testo sottolineato */
+/* Filtri come testo sottolineato (a destra nella barra) */
 .video-filters {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px 28px;
-    margin-top: 40px;
-    padding-bottom: 20px;
-    border-bottom: 1px solid var(--white-16);
+    gap: 8px 24px;
+    margin-left: auto;
+
+    @include res(md) {
+        margin-left: 0;
+    }
 }
 
 .video-filter {
@@ -139,35 +141,6 @@
     }
 }
 
-/* Elenco */
-.video-list {
-    padding-top: 80px;
-    padding-bottom: 120px;
-
-    @include res(xxl) {
-        padding-bottom: 80px;
-    }
-
-    @include res(lg) {
-        padding-top: 48px;
-        padding-bottom: 60px;
-    }
-}
-
-.video-featured:empty {
-    display: none;
-}
-
-.video-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 40px 30px;
-
-    @include res(md) {
-        grid-template-columns: 1fr;
-    }
-}
-
 .video-empty {
     padding: 80px 16px;
     text-align: center;
@@ -178,303 +151,639 @@
     }
 }
 
-/* Card */
-.video-card {
-    position: relative;
+/* Layout TV + canali */
+.tv-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: 32px;
 
-    &.is-featured {
-        margin-bottom: 40px;
+    align-items: stretch;
 
-        .video-card-media {
-            aspect-ratio: 21 / 9;
+    &[hidden] {
+        display: none;
+    }
 
-            @include res(md) {
-                aspect-ratio: 16 / 9;
-            }
-        }
-
-        .video-card-info {
-            padding: 40px;
-
-            @include res(md) {
-                padding: 24px;
-            }
-        }
-
-        .video-card-num {
-            font-size: 64px;
-
-            @include res(md) {
-                font-size: 40px;
-            }
-        }
-
-        .video-card-title {
-            font-size: clamp(32px, 4vw, 56px);
-        }
-
-        .video-play {
-            width: 96px;
-            height: 96px;
-
-            &::after {
-                border-width: 14px 0 14px 24px;
-            }
-        }
+    @include res(lg) {
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 
-.video-card-media {
+/* Televisore */
+.tv {
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid var(--white-16);
+    border-radius: 24px;
+    background-color: #0b0b0b;
+    box-shadow: 0 0 80px color-mix(in srgb, var(--primary) 15%, transparent);
+
+    @include res(md) {
+        padding: 8px;
+        border-radius: 18px;
+    }
+}
+
+.tv-screen {
     position: relative;
-    display: block;
-    width: 100%;
     aspect-ratio: 16 / 9;
-    padding: 0;
-    border: 0;
-    border-radius: 16px;
-    background: #111;
+    border-radius: 14px;
+    background: #000;
     overflow: hidden;
-    text-align: left;
-    color: inherit;
-    cursor: pointer;
+    // vignettatura interna
+    box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.6);
 
-    &:focus-visible {
-        outline: 2px solid var(--primary);
-        outline-offset: 4px;
+    @include res(md) {
+        border-radius: 10px;
     }
 }
 
-.video-card-img {
+.tv-player {
     position: absolute;
     inset: 0;
-    display: block;
+    container-type: inline-size; // il titolo della copertina si adatta alla larghezza dello schermo
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tv-iframe {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
-    object-fit: cover; // taglia le bande nere di hqdefault
-    transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+    border: 0;
+    background: #000;
 }
 
-.video-card-media:hover .video-card-img,
-.video-card-media:focus-visible .video-card-img {
-    transform: scale(1.04);
+// Instagram: verticale, centrato con bande nere ai lati
+.tv-iframe--vertical {
+    inset: 0 auto 0 50%;
+    height: 100%;
+    width: auto;
+    aspect-ratio: 9 / 16;
+    transform: translateX(-50%);
 }
 
-.video-card-shade {
+// File video ospitati sul sito (controlli nativi cliccabili: scanlines/neve/OSD hanno pointer-events: none)
+.tv-video {
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0) 70%);
-    pointer-events: none;
+    z-index: 1; // sopra il poster, sotto scanlines e OSD
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #000;
 }
 
-.video-card-info {
+.tv-video--vertical {
+    inset: 0 auto 0 50%;
+    width: auto;
+    aspect-ratio: 9 / 16;
+    transform: translateX(-50%);
+}
+
+// Formato verticale (reel, file verticali): lo schermo diventa 9:16 e si centra nella cornice
+.tv.is-vertical {
+    .tv-screen {
+        aspect-ratio: 9 / 16;
+        height: max(240px, min(78vh, 760px, calc(100svh - 150px)));
+        max-width: 100%;
+        margin-inline: auto;
+
+        @include res(md) {
+            height: max(240px, min(72svh, 640px, calc(100svh - 150px)));
+        }
+    }
+
+    // il contenuto riempie lo schermo verticale (niente bande nere)
+    .tv-iframe--vertical,
+    .tv-video--vertical {
+        inset: 0;
+        width: 100%;
+        transform: none;
+    }
+}
+
+// ======= Copertina "interferenza" (.tv-card, generata da videos.js) =======
+// Neve TV "nessun segnale" (canvas) e solo il titolo, minimal, che sfarfalla al centro.
+// Si avvia cliccando lo schermo.
+.tv-card {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
+    background: #141414;
+}
+
+// banda più chiara che scorre lenta dall'alto in basso
+.tv-card-roll {
     position: absolute;
     left: 0;
     right: 0;
-    bottom: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 6px;
-    padding: 24px;
-    color: var(--white);
+    top: -25%;
+    height: 25%;
+    z-index: 1;
+    background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.12) 50%, transparent);
+    animation: tvCardRoll 6s linear infinite;
     pointer-events: none;
 }
 
-.video-card-num {
-    font-size: 40px;
-    line-height: 1;
-    font-weight: 550;
-    color: transparent;
-    -webkit-text-stroke: 1px var(--white-50);
-}
-
-.video-card-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--primary);
-    font-size: 12px;
-    line-height: 16px;
+.tv-card-title {
+    position: relative;
+    z-index: 4; // sopra la neve
+    padding: 10px 18px 10px calc(18px + 0.35em); // compensa il letter-spacing finale
+    background: rgba(0, 0, 0, 0.72);
+    font-size: clamp(11px, 6.5cqi, 20px);
+    font-weight: 500;
+    letter-spacing: 0.35em;
+    white-space: nowrap;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
+    color: #fff;
+    animation: tvCardFlicker 3.4s linear infinite;
 
-    &::before {
-        content: "";
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background-color: currentColor;
+    // schermo stretto: tracking e padding ridotti, resta su una riga
+    @container (max-width: 220px) {
+        padding: 8px 10px 8px calc(10px + 0.2em);
+        letter-spacing: 0.2em;
     }
 }
 
-.video-card-title {
-    font-size: 24px;
-    line-height: 1.15;
-    font-weight: 500;
-    letter-spacing: -0.03em;
-    color: var(--white);
-}
-
-.video-card-meta {
-    font-size: 14px;
-    line-height: 20px;
-    color: var(--white-64);
-}
-
-.video-play {
+// Neve "nessun segnale" (canvas disegnato da videos.js): bianco/nero a grana grossa
+.tv-card-noise {
     position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 72px;
-    height: 72px;
-    border-radius: 50%;
-    background-color: rgba(255, 255, 255, 0.12);
-    border: 1px solid var(--white-16);
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
-    transform: translate(-50%, -50%) scale(1);
-    pointer-events: none;
-    transition: background-color 0.3s ease, transform 0.3s ease;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+    opacity: 0.85;
+}
 
-    // Triangolo play disegnato in CSS
+@keyframes tvCardRoll {
+    to {
+        top: 110%;
+    }
+}
+
+// sfarfallio irregolare del titolo
+@keyframes tvCardFlicker {
+    0%, 100% { color: rgba(255, 255, 255, 0.9); }
+    7% { color: rgba(255, 255, 255, 0.4); }
+    8% { color: rgba(255, 255, 255, 0.9); }
+    31% { color: rgba(255, 255, 255, 0.9); }
+    32% { color: rgba(255, 255, 255, 0.25); }
+    33% { color: rgba(255, 255, 255, 0.75); }
+    34% { color: rgba(255, 255, 255, 0.3); }
+    35% { color: rgba(255, 255, 255, 0.9); }
+    62% { color: rgba(255, 255, 255, 0.65); }
+    63% { color: rgba(255, 255, 255, 1); }
+    86% { color: rgba(255, 255, 255, 0.9); }
+    87% { color: rgba(255, 255, 255, 0.35); }
+    88% { color: rgba(255, 255, 255, 0.9); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tv-card-roll,
+    .tv-card-title {
+        animation: none;
+    }
+}
+
+
+.tv-scanlines {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.12) 0,
+        rgba(0, 0, 0, 0.12) 1px,
+        transparent 1px,
+        transparent 3px
+    );
+    transition: opacity 0.4s ease;
+}
+
+.tv.is-playing .tv-scanlines {
+    opacity: 0.35; // ~0.04 effettivo
+}
+
+// Neve TV
+.tv-static {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    opacity: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 240px 240px;
+    animation: tvStatic 0.4s steps(5) infinite;
+}
+
+.tv.is-switching .tv-static {
+    opacity: 0.9;
+}
+
+.tv.is-nosignal .tv-static {
+    opacity: 0.25;
+}
+
+@keyframes tvStatic {
+    0% { background-position: 0 0; }
+    20% { background-position: -60px 40px; }
+    40% { background-position: 80px -90px; }
+    60% { background-position: -120px -30px; }
+    80% { background-position: 30px 110px; }
+    100% { background-position: 0 0; }
+}
+
+// OSD verde
+.tv-osd {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    z-index: 4;
+    color: var(--primary);
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 16px;
+    line-height: 1;
+    letter-spacing: 0.1em;
+    text-shadow: 0 0 8px var(--primary);
+    pointer-events: none;
+
+    @include res(md) {
+        top: 10px;
+        right: 12px;
+        font-size: 13px;
+    }
+}
+
+.tv.is-switching .tv-osd {
+    animation: tvOsdBlink 0.2s steps(2) 2;
+}
+
+// In riproduzione l'OSD si dissolve dopo 2s per non coprire i controlli
+.tv.is-playing .tv-osd {
+    animation: tvOsdFade 0.5s ease 2s forwards;
+}
+
+@keyframes tvOsdFade {
+    to { opacity: 0; }
+}
+
+@keyframes tvOsdBlink {
+    50% { opacity: 0; }
+}
+
+// Play verde
+.tv-play {
+    position: relative;
+    z-index: 4;
+    width: 88px;
+    height: 88px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background-color: var(--primary);
+    cursor: pointer;
+    transition: transform 0.3s ease;
+
     &::after {
         content: "";
         position: absolute;
         top: 50%;
         left: 50%;
+        width: 28px;
+        height: 32px;
+        background: var(--black);
+        clip-path: polygon(0 0, 100% 50%, 0 100%);
         transform: translate(-35%, -50%);
-        border-style: solid;
-        border-width: 10px 0 10px 17px;
-        border-color: transparent transparent transparent var(--white);
-        transition: border-color 0.3s ease;
+    }
+
+    &:hover {
+        transform: scale(1.06);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--white);
+        outline-offset: 4px;
+    }
+
+    @include res(md) {
+        width: 64px;
+        height: 64px;
+
+        &::after {
+            width: 20px;
+            height: 24px;
+        }
     }
 }
 
-.video-card-media:hover .video-play,
-.video-card-media:focus-visible .video-play {
-    background-color: var(--primary);
-    transform: translate(-50%, -50%) scale(1.08);
-
-    &::after {
-        border-left-color: var(--black);
-    }
-}
-
-.video-badge {
+.tv-nosignal {
     position: absolute;
-    top: 16px;
-    left: 16px;
-    padding: 6px 10px;
-    border-radius: 8px;
-    background-color: rgba(0, 0, 0, 0.7);
+    left: 0;
+    right: 0;
+    bottom: 20px;
+    z-index: 4;
+    margin: 0;
+    padding: 0 12px;
+    text-align: center;
+    color: var(--white-64);
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    letter-spacing: 0.1em;
+}
+
+/* Scheda del canale in onda (fratello di .tv e .tv-channels) */
+.tv-sheet {
+    min-width: 0;
+    padding-top: 32px;
+    border-top: 1px solid var(--white-16);
+
+    &[hidden],
+    [hidden] {
+        display: none !important;
+    }
+
+    @include res(lg) {
+        padding-top: 24px;
+    }
+}
+
+.tv-now {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 8px;
+    color: var(--white-64);
+}
+
+.tv-sheet-ch {
+    color: var(--primary);
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    letter-spacing: 0.1em;
+
+    &::before {
+        content: "·";
+        margin-right: 8px;
+        color: var(--white-50);
+    }
+}
+
+.tv-rec {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #ff3b30;
+    animation: tvRec 1.4s steps(2) infinite;
+}
+
+// OFF AIR (canale senza video): pallino grigio fermo. La scheda è fuori da .tv, quindi :has sul layout
+.tv.is-nosignal .tv-rec,
+.tv-layout:has(.tv.is-nosignal) .tv-rec {
+    background-color: var(--white-50);
+    animation: none;
+}
+
+@keyframes tvRec {
+    50% { opacity: 0.2; }
+}
+
+.tv-now-title {
+    margin: 0;
     color: var(--white);
-    text-transform: uppercase;
-    font-size: 12px;
-    line-height: 16px;
-    pointer-events: none;
+    font-size: clamp(40px, 4.5vw, 72px);
+    line-height: 1.05;
+    font-weight: 550;
+    letter-spacing: -0.035em;
+    overflow-wrap: anywhere;
 }
 
-/* Video in arrivo */
-.video-card.is-soon {
-    .video-card-media {
-        cursor: default;
-    }
+.tv-now-meta {
+    margin: 8px 0 0;
+    color: var(--white-64);
+}
 
-    .video-card-img {
-        filter: grayscale(1);
-        opacity: 0.5;
-    }
+.tv-sheet-desc {
+    max-width: 56ch;
+    margin: 20px 0 0;
+    color: var(--white-64);
+    font-size: 18px;
+    line-height: 1.5;
+}
 
-    .video-card-media:hover .video-card-img,
-    .video-card-media:focus-visible .video-card-img {
-        transform: none;
-    }
+.tv-sheet-tracks {
+    margin-top: 24px;
+}
 
-    .video-play {
-        display: none;
+.tv-sheet-label {
+    margin: 0 0 8px;
+    color: var(--white-50);
+    letter-spacing: 0.08em;
+}
+
+.tv-tracks {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tv-track {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 4px 14px;
+    padding: 12px 0;
+    border-top: 1px solid var(--white-16);
+
+    @include res(md) {
+        grid-template-columns: 32px minmax(0, 1fr);
     }
 }
 
-/* Comparsa allo scroll */
-.video-reveal {
-    opacity: 0;
-    transform: translateY(40px);
-    transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+.tv-track-n {
+    color: var(--white-50);
+}
 
-    &.is-visible {
-        opacity: 1;
-        transform: none;
+.tv-track-title {
+    color: var(--white);
+    font-size: 20px;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+
+    @include res(md) {
+        font-size: 18px;
     }
 }
 
-.video-grid .video-reveal:nth-child(even) {
-    transition-delay: 0.1s;
+.tv-track-artist {
+    color: var(--white-64);
+    text-align: right;
+
+    @include res(md) {
+        grid-column: 2;
+        text-align: left;
+    }
 }
 
-/* ---------- Modale video ---------- */
-.video-modal {
-    .modal-dialog {
-        max-width: 1100px;
+.tv-ig-link {
+    display: inline-block;
+    margin-top: 24px;
+    color: var(--white-64);
+    transition: color 0.3s ease;
+
+    &:hover,
+    &:focus-visible {
+        color: var(--primary);
+    }
+}
+
+.tv-source {
+    color: var(--white-64);
+}
+
+/* Lista canali */
+.tv-channels {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+
+    @include res(lg) {
+        display: block;
     }
 
-    .video-modal-content {
-        background-color: #0a0a0a;
-        border: 1px solid var(--white-16);
-        border-radius: 16px;
-        box-shadow: none;
-        color: var(--white);
-        overflow: hidden;
+    @include res(md, min) {
+        grid-column: 2;
+        grid-row: 1;
+    }
+}
+
+.tv-channels-label {
+    margin: 0 0 12px;
+    color: var(--white-50);
+    letter-spacing: 0.08em;
+}
+
+.tv-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    @include res(lg) {
+        display: grid;
+        gap: 6px;
+    }
+}
+
+.tv-channel {
+    display: grid;
+    grid-template-columns: 56px 96px minmax(0, 1fr);
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    margin: 0;
+    padding: 12px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--white);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    appearance: none;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+
+    &:hover {
+        background-color: rgba(255, 255, 255, 0.04);
     }
 
-    .video-modal-head {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px;
-        padding: 16px 24px;
+    &:focus-visible {
+        outline: 2px solid var(--primary);
+        outline-offset: 2px;
     }
 
-    .video-modal-title {
-        color: var(--white);
-        margin: 0;
-    }
+    &.is-active {
+        border-color: var(--primary);
+        background-color: color-mix(in srgb, var(--primary) 8%, transparent);
 
-    .video-modal-close {
-        background: none;
-        border: 0;
-        padding: 4px 0;
-        color: var(--white);
-        cursor: pointer;
-        flex-shrink: 0;
-
-        &:hover {
+        .tv-ch-num {
             color: var(--primary);
         }
-
-        &:focus-visible {
-            outline: 2px solid var(--primary);
-            outline-offset: 4px;
-        }
     }
 
-    .video-modal-frame {
-        aspect-ratio: 16 / 9;
-        background-color: var(--black);
+    &.is-soon .tv-ch-title {
+        color: var(--white-64);
+    }
 
-        iframe {
-            display: block;
-            width: 100%;
-            height: 100%;
-            border: 0;
-        }
+    @include res(md) {
+        grid-template-columns: 44px 80px minmax(0, 1fr);
+        gap: 10px;
+        padding: 10px;
     }
 }
 
-body:has(.video-modal.show) .modal-backdrop.show {
-    opacity: 0.85;
-    background-color: #000;
+.tv-ch-num {
+    color: var(--white-50);
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    letter-spacing: 0.04em;
 }
 
+.tv-ch-thumb {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 9;
+    border-radius: 6px;
+    background: #111;
+    overflow: hidden;
+
+    img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    // VHS
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: repeating-linear-gradient(
+            to bottom,
+            rgba(0, 0, 0, 0.12) 0,
+            rgba(0, 0, 0, 0.12) 1px,
+            transparent 1px,
+            transparent 3px
+        );
+    }
+}
+
+.tv-ch-main {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.tv-ch-title {
+    font-size: 17px;
+    line-height: 1.2;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+}
+
+.tv-ch-meta {
+    color: var(--white-64);
+}
 
 /* ---------- Voce di menu attiva ---------- */
 .nav-menu-main .item-link.active,
@@ -483,29 +792,177 @@ body:has(.video-modal.show) .modal-backdrop.show {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .video-reveal,
-    .video-reveal.is-visible {
-        opacity: 1;
-        transform: none;
-        transition: none;
+    .tv-static,
+    .tv-rec,
+    .tv.is-switching .tv-osd {
+        animation: none;
     }
 
-    .video-card-img,
-    .video-play,
+    .tv.is-playing .tv-osd {
+        animation: none;
+        opacity: 0;
+    }
+
+    .tv-play,
+    .tv-channel,
+    .tv-scanlines,
+    .tv-back,
     .video-filter,
     .video-filter::after {
         transition: none;
     }
 
-    .video-card-media:hover .video-card-img,
-    .video-card-media:focus-visible .video-card-img,
-    .video-card-media:hover .video-play,
-    .video-card-media:focus-visible .video-play {
+    .tv-play:hover {
+        transform: none;
+    }
+}
+
+// Il play è tutto lo schermo, invisibile: si clicca la TV per avviare il video
+.tv-player .tv-card ~ .tv-play {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    border-radius: 0;
+    background: transparent;
+    z-index: 5;
+    cursor: pointer;
+
+    &::after {
+        display: none;
+    }
+
+    &:hover {
         transform: none;
     }
 
-    .video-card-media:hover .video-play,
-    .video-card-media:focus-visible .video-play {
-        transform: translate(-50%, -50%);
+    &:focus-visible {
+        outline: 2px solid var(--primary);
+        outline-offset: -4px;
+    }
+}
+
+// Video verticale: la cornice della TV si stringe attorno allo schermo 9:16
+// (il testo sotto non la allarga) e su desktop i canali prendono lo spazio liberato.
+.tv.is-vertical {
+    width: fit-content;
+    max-width: 100%;
+    margin-inline: auto;
+}
+
+.tv-layout:has(.tv.is-vertical) {
+    @include res(md, min) {
+        grid-template-columns: auto minmax(0, 1fr);
+        grid-template-rows: auto auto;
+        align-items: start;
+        column-gap: 24px;
+        row-gap: 32px;
+
+        @include res(lg, min) {
+            column-gap: 48px;
+        }
+
+        > .tv {
+            grid-column: 1;
+            grid-row: 1 / span 2;
+            position: sticky;
+            top: 110px;
+            align-self: start;
+        }
+
+        > .tv-sheet {
+            grid-column: 2;
+            grid-row: 2;
+            align-self: start;
+        }
+    }
+}
+
+// OSD leggibile anche sopra la neve
+.tv-osd {
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.72);
+}
+
+// Hover/focus sullo schermo: il titolo diventa "PLAY NOW" (le due scritte sono
+// sovrapposte nella stessa cella, così la fascia non cambia larghezza)
+.tv-card-title:has(.tv-card-hover) {
+    display: inline-grid;
+}
+
+.tv-card-name,
+.tv-card-hover {
+    grid-area: 1 / 1;
+    text-align: center;
+}
+
+.tv-card-hover {
+    visibility: hidden;
+}
+
+.tv-player:has(.tv-play:hover, .tv-play:focus-visible) {
+    .tv-card-name {
+        visibility: hidden;
+    }
+
+    .tv-card-hover {
+        visibility: visible;
+        color: var(--primary);
+    }
+}
+
+// Pulsante audio della neve TV (barra in alto, accanto al titolo)
+.tv-sound {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 12px;
+    border: 1px solid var(--white-16);
+    border-radius: 999px;
+    background: none;
+    color: var(--white-64);
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: color 0.3s ease, border-color 0.3s ease;
+
+    &::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--white-64);
+    }
+
+    &[aria-pressed="true"]::before {
+        background: var(--primary);
+    }
+
+    &:hover,
+    &:focus-visible {
+        color: var(--white);
+        border-color: var(--white-64);
+    }
+
+    &[hidden] {
+        display: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+}
+
+// Tablet (md–lg): due colonne con TV più bassa, così i canali hanno spazio
+@include res(md, between, lg) {
+    .tv.is-vertical .tv-screen {
+        height: max(240px, min(56vh, 540px, calc(100svh - 150px)));
+    }
+
+    .tv-layout:has(.tv.is-vertical) .tv-channel {
+        grid-template-columns: 40px 72px minmax(0, 1fr);
+        gap: 10px;
+        padding: 8px;
     }
 }

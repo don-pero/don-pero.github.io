@@ -1408,8 +1408,9 @@
     }
 
     .tf-btn {
-        max-width: 180px;
-        width: 100%;
+        max-width: none;
+        width: auto;
+        white-space: nowrap;
     }
 }
 
@@ -1995,6 +1996,10 @@
     .section-hero-v1 {
         min-height: 100vh;
         min-height: 100svh;
+
+        // "clip" sulla hero intera: il video ingrandito non deve allargare la pagina
+        // (con overflow solo sul .bg-video la larghezza del layout su mobile saliva a ~425px)
+        overflow-x: clip;
 
         .bg-video {
             overflow: hidden;
