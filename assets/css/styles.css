@@ -8161,7 +8161,7 @@ button.animate-btn::after,
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 70% center;
+  object-position: 45% 28%;
 }
 .bio-hero-media::after {
   content: "";

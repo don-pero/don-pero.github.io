@@ -61,7 +61,7 @@
     <!-- /Preload -->
 
     <main id="wrapper">
-        <!-- Header -->
+        <!-- PARTIAL:header -->
         <header class="tf-header">
             <div class="header-inner">
                 <div class="container">
@@ -74,17 +74,9 @@
                         <div class="col-md-8 d-none d-md-block">
                             <div class="box-navigation">
                                 <ul class="nav-menu-main">
-                                    <li class="menu-item"><a href="#workScroll" class="item-link link text-caption"><span>01
-                                                /</span>MUSICA</a></li>
-                                    <li class="menu-item"><a href="video.html" class="item-link link text-caption"><span>02
-                                                /</span>VIDEO</a></li>
-<!-- SERVICE disattivata (riattivare togliendo questo commento)
-                                    <li class="menu-item"><a href="#serviceScroll" class="item-link link text-caption"><span>02
-                                                /</span>SERVICES</a>
-                                    </li>
-SERVICE disattivata -->
-                                    <li class="menu-item"><a href="bio.html" class="item-link link text-caption"><span>03
-                                                /</span>BIO</a></li>
+                                    <li class="menu-item"><a href="index.html" class="item-link link text-caption active" aria-current="page"><span>01 /</span>HOME</a></li>
+                                    <li class="menu-item"><a href="video.html" class="item-link link text-caption"><span>02 /</span>VIDEO</a></li>
+                                    <li class="menu-item"><a href="bio.html" class="item-link link text-caption"><span>03 /</span>BIO</a></li>
                                 </ul>
                             </div>
                         </div>
@@ -103,7 +95,7 @@ SERVICE disattivata -->
                 </div>
             </div>
         </header>
-        <!-- /Header -->
+        <!-- /PARTIAL:header -->
         <!-- Hero Banner -->
         <div class="section-hero-v1">
             <div class="overlay"></div>
@@ -471,7 +463,7 @@ SERVICE disattivata -->
             </div>
         </section>
         <!-- /Ascolta -->
-        <!-- Footer -->
+        <!-- PARTIAL:footer -->
         <footer class="tf-footer">
             <div class="container">
                 <div class="br-line"></div>
@@ -493,7 +485,7 @@ SERVICE disattivata -->
                         </div>
                         <div class="col-6 col-sm-4 col-md-3">
                             <ul class="footer-nav">
-                                <li><a href="#workScroll" class="footer-nav-link link">Musica</a></li>
+                                <li><a href="index.html" class="footer-nav-link link" aria-current="page">Home</a></li>
                                 <li><a href="video.html" class="footer-nav-link link">Video</a></li>
                                 <li><a href="bio.html" class="footer-nav-link link">Bio</a></li>
                             </ul>
@@ -539,9 +531,9 @@ SERVICE disattivata -->
                 </div>
             </div>
         </footer>
-        <!-- /Footer -->
+        <!-- /PARTIAL:footer -->
     </main>
-    <!-- Mobile Menu -->
+    <!-- PARTIAL:mobile-menu -->
     <div class="offcanvas offcanvas-bottom offcanvas-menu" id="mobileMenu">
         <div class="offcanvas-content">
             <div class="container h-100">
@@ -559,18 +551,18 @@ SERVICE disattivata -->
                         <ul class="nav-ul-mb">
                             <li>
                                 <div class="item">
-                                    <a href="#workScroll" data-bs-dismiss="offcanvas" class="mb-menu-link text-display-1">
-                                        <span class="text">Musica</span>
+                                    <a href="index.html" data-bs-dismiss="offcanvas" class="mb-menu-link text-display-1 active" aria-current="page">
+                                        <span class="text">Home</span>
                                         <div class="infiniteSlide_text_main">
                                             <div class="infiniteSlide infiniteSlide_text" data-clone="5">
                                                 <p class="text-body-2 letter-space--1">
-                                                    <span class="text-primary">//</span> Vai a Musica
+                                                    <span class="text-primary">//</span> Torna alla Home
                                                 </p>
                                                 <p class="text-body-2 letter-space--1">
-                                                    <span class="text-primary">//</span> Vai a Musica
+                                                    <span class="text-primary">//</span> Torna alla Home
                                                 </p>
                                                 <p class="text-body-2 letter-space--1">
-                                                    <span class="text-primary">//</span> Vai a Musica
+                                                    <span class="text-primary">//</span> Torna alla Home
                                                 </p>
                                             </div>
                                         </div>
@@ -617,28 +609,6 @@ SERVICE disattivata -->
                                     </a>
                                 </div>
                             </li>
-<!-- SERVICE disattivata (riattivare togliendo questo commento)
-                            <li>
-                                <div class="item close-mb-menu">
-                                    <a href="#serviceScroll" class="mb-menu-link text-display-1">
-                                        <span class="text">Services</span>
-                                        <div class="infiniteSlide_text_main">
-                                            <div class="infiniteSlide infiniteSlide_text" data-clone="5">
-                                                <p class="text-body-2 letter-space--1">
-                                                    <span class="text-primary">//</span> View Services
-                                                </p>
-                                                <p class="text-body-2 letter-space--1">
-                                                    <span class="text-primary">//</span> View Services
-                                                </p>
-                                                <p class="text-body-2 letter-space--1">
-                                                    <span class="text-primary">//</span> View Services
-                                                </p>
-                                            </div>
-                                        </div>
-                                    </a>
-                                </div>
-                            </li>
-SERVICE disattivata -->
                         </ul>
                     </div>
                     <div class="canvas_foot">
@@ -672,7 +642,7 @@ SERVICE disattivata -->
             </div>
         </div>
     </div>
-    <!-- /Mobile Menu -->
+    <!-- /PARTIAL:mobile-menu -->
     <!-- Javascript -->
     <script src="assets/js/jquery.min.js"></script>
     <script src="assets/js/bootstrap.min.js"></script>

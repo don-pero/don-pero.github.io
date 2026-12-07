@@ -59,7 +59,7 @@
     <!-- /Preload -->
 
     <main id="wrapper">
-        <!-- Header -->
+        <!-- PARTIAL:header -->
         <header class="tf-header">
             <div class="header-inner">
                 <div class="container">
@@ -72,7 +72,7 @@
                         <div class="col-md-8 d-none d-md-block">
                             <div class="box-navigation">
                                 <ul class="nav-menu-main">
-                                    <li class="menu-item"><a href="index.html#workScroll" class="item-link link text-caption"><span>01 /</span>MUSICA</a></li>
+                                    <li class="menu-item"><a href="index.html" class="item-link link text-caption"><span>01 /</span>HOME</a></li>
                                     <li class="menu-item"><a href="video.html" class="item-link link text-caption"><span>02 /</span>VIDEO</a></li>
                                     <li class="menu-item"><a href="bio.html" class="item-link link text-caption active" aria-current="page"><span>03 /</span>BIO</a></li>
                                 </ul>
@@ -93,13 +93,13 @@
                 </div>
             </div>
         </header>
-        <!-- /Header -->
+        <!-- /PARTIAL:header -->
         <!-- Bio (stile editoriale) -->
         <!-- 1. Testata: foto a tutto schermo -->
         <section class="bio-hero">
             <div class="bio-hero-media">
-                <!-- SEGNAPOSTO FOTO TESTATA: orizzontale, WebP, 2000 px lato lungo, soggetto a destra -->
-                <img src="assets/images/placeholder/bio-cover.svg" width="1920" height="1200" alt="" fetchpriority="high">
+                <!-- Foto testata (quadrata 1080 px; inquadratura sul viso via object-position in _bio-page.scss) -->
+                <img src="assets/images/section/bio-cover.webp" width="1080" height="1080" alt="" fetchpriority="high">
             </div>
             <div class="container bio-hero-content">
                 <a href="index.html" class="bio-back text-caption link">← TORNA ALLA HOME</a>
@@ -241,7 +241,7 @@
         </section>
         <!-- /Bio -->
 
-        <!-- Footer -->
+        <!-- PARTIAL:footer -->
         <footer class="tf-footer">
             <div class="container">
                 <div class="br-line"></div>
@@ -263,7 +263,7 @@
                         </div>
                         <div class="col-6 col-sm-4 col-md-3">
                             <ul class="footer-nav">
-                                <li><a href="index.html#workScroll" class="footer-nav-link link">Musica</a></li>
+                                <li><a href="index.html" class="footer-nav-link link">Home</a></li>
                                 <li><a href="video.html" class="footer-nav-link link">Video</a></li>
                                 <li><a href="bio.html" class="footer-nav-link link" aria-current="page">Bio</a></li>
                             </ul>
@@ -301,7 +301,6 @@
                         <p class="text-nocopy text-caption fw-medium letter-space--1">
                             © 2026 DONPERØ
                         </p>
-
                         <a href="#" class="action-go-top tf-link-icon link text-caption fw-medium letter-space--1">
                             TORNA SU
                             <i class="icon icon-arrow-long-right"></i>
@@ -310,9 +309,9 @@
                 </div>
             </div>
         </footer>
-        <!-- /Footer -->
+        <!-- /PARTIAL:footer -->
     </main>
-    <!-- Mobile Menu -->
+    <!-- PARTIAL:mobile-menu -->
     <div class="offcanvas offcanvas-bottom offcanvas-menu" id="mobileMenu">
         <div class="offcanvas-content">
             <div class="container h-100">
@@ -330,18 +329,18 @@
                         <ul class="nav-ul-mb">
                             <li>
                                 <div class="item">
-                                    <a href="index.html#workScroll" class="mb-menu-link text-display-1">
-                                        <span class="text">Musica</span>
+                                    <a href="index.html" class="mb-menu-link text-display-1">
+                                        <span class="text">Home</span>
                                         <div class="infiniteSlide_text_main">
                                             <div class="infiniteSlide infiniteSlide_text" data-clone="5">
                                                 <p class="text-body-2 letter-space--1">
-                                                    <span class="text-primary">//</span> Vai a Musica
+                                                    <span class="text-primary">//</span> Torna alla Home
                                                 </p>
                                                 <p class="text-body-2 letter-space--1">
-                                                    <span class="text-primary">//</span> Vai a Musica
+                                                    <span class="text-primary">//</span> Torna alla Home
                                                 </p>
                                                 <p class="text-body-2 letter-space--1">
-                                                    <span class="text-primary">//</span> Vai a Musica
+                                                    <span class="text-primary">//</span> Torna alla Home
                                                 </p>
                                             </div>
                                         </div>
@@ -370,7 +369,7 @@
                             </li>
                             <li>
                                 <div class="item">
-                                    <a href="bio.html" class="mb-menu-link text-display-1 active" aria-current="page">
+                                    <a href="bio.html" data-bs-dismiss="offcanvas" class="mb-menu-link text-display-1 active" aria-current="page">
                                         <span class="text">Bio</span>
                                         <div class="infiniteSlide_text_main">
                                             <div class="infiniteSlide infiniteSlide_text" data-clone="5">
@@ -421,7 +420,7 @@
             </div>
         </div>
     </div>
-    <!-- /Mobile Menu -->
+    <!-- /PARTIAL:mobile-menu -->
     <!-- Javascript -->
     <script src="assets/js/jquery.min.js"></script>
     <script src="assets/js/bootstrap.min.js"></script>

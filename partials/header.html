@@ -1,0 +1,38 @@
+        <header class="tf-header{{header_class}}">
+            <div class="header-inner">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-6 col-md-2">
+                            <a href="{{root}}index.html" class="logo-site" aria-label="DONPERØ – Home">
+                                <span class="logo-text">DONPERØ</span>
+                            </a>
+                        </div>
+                        <div class="col-md-8 d-none d-md-block">
+                            <div class="box-navigation">
+                                <ul class="nav-menu-main">
+                                    <li class="menu-item"><a href="{{root}}index.html" class="item-link link text-caption{{active:home}}"{{current:home}}><span>01 /</span>HOME</a></li>
+                                    <li class="menu-item"><a href="{{root}}video.html" class="item-link link text-caption{{active:video}}"{{current:video}}><span>02 /</span>VIDEO</a></li>
+{{! <!-- SERVICE disattivata (riattivare togliendo questo commento)
+                                    <li class="menu-item"><a href="#serviceScroll" class="item-link link text-caption"><span>02
+                                                /</span>SERVICES</a>
+                                    </li>
+SERVICE disattivata --> }}
+                                    <li class="menu-item"><a href="{{root}}bio.html" class="item-link link text-caption{{active:bio}}"{{current:bio}}><span>03 /</span>BIO</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-2 d-flex justify-content-end align-items-start">
+                            <a href="#mobileMenu" data-bs-toggle="offcanvas" class="btn-mobile-menu text-caption link d-md-none">
+                                <i class="icon icon-menu"></i>
+                                MENU
+                            </a>
+                            <a href="mailto:booking@donpero.it" class="tf-btn d-none d-md-flex">
+                                <span class="text-caption">
+                                    CONTATTI
+                                </span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>

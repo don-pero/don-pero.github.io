@@ -58,4 +58,7 @@ let bad=0;
 if(!bad)console.log("OK: videos-data.js valido ("+(ctx.V||[]).length+" video)");
 '
 fi
+# Blocchi condivisi (header, menu mobile, footer) allineati a partials/
+bash "$(dirname "$0")/build-partials.sh" --check || echo "ATTENZIONE: blocchi condivisi modificati a mano: modifica partials/ e lancia build-partials.sh"
+
 exit 0
