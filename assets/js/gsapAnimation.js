@@ -687,8 +687,9 @@
     // video di sfondo in pausa (resta il poster).
     var prefersReducedMotion = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+    // Il video del logo in hero (data-keep-playing) resta in riproduzione: fa da titolo.
     var pauseBackgroundVideos = () => {
-        document.querySelectorAll("video[autoplay]").forEach((v) => {
+        document.querySelectorAll("video[autoplay]:not([data-keep-playing])").forEach((v) => {
             v.removeAttribute("autoplay");
             v.pause();
         });
@@ -710,8 +711,31 @@
         animateBox();
     };
 
+    // iPhone (risparmio energetico, policy di autoplay): se il video di sfondo non parte
+    // da solo, riprova al primo tocco/clic sulla pagina.
+    var ensureVideosPlay = () => {
+        var vids = Array.prototype.slice.call(document.querySelectorAll("video[autoplay]"));
+        if (!vids.length) return;
+        var tryPlay = () => vids.forEach((v) => {
+            v.muted = true;
+            if (v.paused) {
+                var p = v.play();
+                if (p && p.catch) p.catch(() => {});
+            }
+        });
+        tryPlay();
+        var onGesture = () => {
+            tryPlay();
+            document.removeEventListener("touchstart", onGesture, true);
+            document.removeEventListener("pointerdown", onGesture, true);
+        };
+        document.addEventListener("touchstart", onGesture, { capture: true, passive: true });
+        document.addEventListener("pointerdown", onGesture, true);
+    };
+
     $(function () {
         if (prefersReducedMotion()) pauseBackgroundVideos();
+        ensureVideosPlay();
         loader();
     });
 })(jQuery);
