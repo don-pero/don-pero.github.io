@@ -115,12 +115,12 @@
                         <div class="col-md-8">
                             <div class="col-left">
                                 <ul class="tf-list vertical text-caption fw-medium ">
-                                    <li><a href="#workScroll" class="link effectFade fadeUp">DJ</a></li>
+                                    <li><a href="#listenScroll" class="link effectFade fadeUp">DJ</a></li>
                                     <li><a href="#aboutScroll" class="link effectFade fadeUp">PRODUCER</a></li>
                                     <li><a href="mailto:booking@donpero.it" class="link effectFade fadeUp">LIVE</a></li>
                                 </ul>
                                 <!-- Il titolo visibile è il logo nel video: il nome resta qui per Google e i lettori di schermo -->
-                                <h1 class="visually-hidden">DONPERØ – cantautore e producer</h1>
+                                <h1 class="visually-hidden">DONPERØ – DJ e producer</h1>
                             </div>
                         </div>
                         <div class="col-md-4">
@@ -130,7 +130,7 @@
                                         Suoni notturni, parole dirette e ritmo che non lascia fermi. Il nuovo singolo è finalmente fuori: mettilo in cuffia e alza il volume.
                                     </p>
                                     <div class="effectFade fadeRight view-visible">
-                                        <a href="#workScroll" class="tf-btn ">
+                                        <a href="#listenScroll" class="tf-btn ">
                                             ASCOLTA ORA
                                         </a>
                                     </div>
@@ -143,16 +143,18 @@
         </div>
         <!-- /Hero Banner -->
         <!-- Musica -->
+<!-- MUSICA disattivata: tolta dalla home finché non ci sono copertine e link veri; l'ascolto è nel player Spotify (#listenScroll).
+     Per riattivarla togli questo commento e nei commenti interni sostituisci le tilde (~~) con due trattini.
         <section class="section-music flat-spacing" id="workScroll">
             <div class="container">
                 <div class="music-head">
                     <h2 class="music-title effectFade fadeUp">Musica</h2>
                     <p class="music-count text-caption">03 USCITE</p>
                 </div>
-                <!-- SEGNAPOSTO USCITE: una <li class="music-item"> per uscita, dalla più recente.
+                <!~~ SEGNAPOSTO USCITE: una <li class="music-item"> per uscita, dalla più recente.
                      href = link all'ascolto (es. Spotify o link unico tipo linktr.ee);
                      img = copertina quadrata (WebP, almeno 1200x1200) in assets/images/covers/;
-                     aggiorna anche il numero in .music-count. -->
+                     aggiorna anche il numero in .music-count. ~~>
                 <ul class="music-grid">
                     <li class="music-item effectFade fadeUp">
                         <a class="music-card" href="#" aria-label="Ascolta il singolo “Notte Lunga” (2026)" aria-disabled="true" tabindex="-1">
@@ -193,6 +195,7 @@
                 </ul>
             </div>
         </section>
+MUSICA disattivata -->
         <!-- /Musica -->
         <!-- Service -->
 <!-- SERVICE disattivata (riattivare togliendo questo commento)
@@ -418,7 +421,7 @@ SERVICE disattivata -->
                             </p>
                             <div class="bio-home-actions effectFade fadeUp">
                                 <a href="bio.html" class="tf-btn">BIO COMPLETA</a>
-                                <a href="#workScroll" class="bio-home-link link text-caption fw-medium">ASCOLTA LA MUSICA <span aria-hidden="true">→</span></a>
+                                <a href="#listenScroll" class="bio-home-link link text-caption fw-medium">ASCOLTA LA MUSICA <span aria-hidden="true">→</span></a>
                             </div>
                         </div>
                     </div>
@@ -442,10 +445,14 @@ SERVICE disattivata -->
                             <a class="link" href="https://open.spotify.com/artist/4Ab9fmYLePECl2n9p8uY1k" target="_blank" rel="noopener">SEGUI SU SPOTIFY</a>
                         </p>
                     </div>
-                    <div class="listen-player">
+                    <div class="listen-tv">
+                        <p class="listen-onair text-caption" aria-hidden="true"><span class="listen-rec"></span>ON AIR · SPOTIFY</p>
+                        <div class="listen-player">
                         <iframe class="listen-embed" src="https://open.spotify.com/embed/artist/4Ab9fmYLePECl2n9p8uY1k?utm_source=generator&amp;theme=0"
-                                width="100%" height="352" frameborder="0" loading="lazy" title="Player Spotify – DONPERØ"
+                                width="100%" height="500" frameborder="0" loading="lazy" title="Player Spotify – DONPERØ"
                                 allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+                            <span class="listen-scanlines" aria-hidden="true"></span>
+                        </div>
                     </div>
                 </div>
             </div>

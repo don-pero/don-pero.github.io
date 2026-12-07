@@ -1911,18 +1911,71 @@
         }
     }
 
-    .listen-player {
-        border-radius: 16px;
-        overflow: hidden;
-        background: #0d0d0d;
+    // Cornice "TV" attorno al player Spotify (coerente con la pagina Video)
+    .listen-tv {
+        position: relative;
+        min-width: 0;
+        padding: 14px;
         border: 1px solid var(--white-16);
+        border-radius: 26px;
+        background: #0b0b0b;
+        box-shadow: 0 0 90px color-mix(in srgb, var(--primary) 18%, transparent);
+
+        @include res(md) {
+            padding: 8px;
+            border-radius: 20px;
+        }
     }
 
+    .listen-onair {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 2px 4px 12px;
+        color: var(--white-64);
+        letter-spacing: 0.12em;
+    }
+
+    .listen-rec {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background-color: #ff3b30;
+        animation: tvRec 1.4s steps(2) infinite;
+    }
+
+    .listen-player {
+        position: relative;
+        border-radius: 14px;
+        overflow: hidden;
+        background: #121212;
+    }
+
+    // righe VHS leggere sopra il player (non bloccano i clic)
+    .listen-scanlines {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: repeating-linear-gradient(
+            to bottom,
+            rgba(0, 0, 0, 0.1) 0,
+            rgba(0, 0, 0, 0.1) 1px,
+            transparent 1px,
+            transparent 3px
+        );
+        box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.45);
+    }
+
+    // più alto del minimo Spotify (352px): mostra più brani della lista
     .listen-embed {
         display: block;
         width: 100%;
-        height: 352px;
+        height: 500px;
         border: 0;
+
+        @include res(md) {
+            height: 440px;
+        }
     }
 
     .listen-placeholder {
@@ -1985,6 +2038,10 @@
     @media (prefers-reduced-motion: reduce) {
         .listen-also a::after {
             transition: none;
+        }
+
+        .listen-rec {
+            animation: none;
         }
     }
 }
