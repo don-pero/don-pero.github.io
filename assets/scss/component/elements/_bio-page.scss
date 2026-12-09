@@ -322,39 +322,7 @@
     margin: 0;
 }
 
-/* 5. Stampa e booking */
-.bio-press-grid {
-    display: grid;
-    grid-template-columns: 5fr 7fr;
-    gap: 120px;
-    align-items: start;
-
-    @include res(xxl) {
-        gap: 64px;
-    }
-
-    @include res(lg) {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 56px;
-    }
-}
-
-.bio-press-info {
-    min-width: 0;
-
-    .bio-block-title {
-        margin-bottom: 24px;
-    }
-}
-
-.bio-press-sub {
-    font-size: 18px;
-    line-height: 1.5;
-    color: var(--white-64);
-    max-width: 44ch;
-    margin: 0 0 40px;
-}
-
+/* 5. Contatti (usati anche da press.html) */
 .bio-contacts {
     list-style: none;
     margin: 0 0 40px;
@@ -380,112 +348,24 @@
     }
 }
 
-.press-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    border-bottom: 1px solid var(--white-16);
-    min-width: 0;
-
-    > li + li {
-        border-top: 1px solid var(--white-16);
-    }
-    > li:first-child {
-        border-top: 1px solid var(--white-16);
-    }
-}
-
-.press-row {
-    display: flex;
-    align-items: center;
-    gap: 24px;
-    padding: 28px 0;
-    color: var(--white);
-
-    @include res(sm) {
-        gap: 14px;
-        padding: 22px 0;
-    }
-
-    &:focus-visible {
-        outline: 2px solid var(--primary);
-        outline-offset: 2px;
-    }
-}
-
-.press-row-type {
-    flex: none;
-    min-width: 56px;
-    text-align: center;
-    padding: 4px 10px;
-    border: 1px solid var(--white-16);
-    border-radius: 999px;
-    line-height: 1.2;
-}
-
-.press-row-main {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-}
-
-.press-row-title {
-    font-size: 24px;
-    line-height: 1.2;
-    font-weight: 500;
-    transition: color 0.3s ease;
-
-    @include res(sm) {
-        font-size: 20px;
-    }
-}
-
-.press-row-meta {
-    font-size: 14px;
+/* Rimando al press kit (sezione in bio.html) */
+.bio-presslink-sub {
+    font-size: 18px;
+    line-height: 1.5;
     color: var(--white-64);
+    max-width: 44ch;
+    margin: 24px 0 32px;
 }
 
-.press-row-icon {
-    flex: none;
-    display: inline-flex;
+.bio-presslink-actions {
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    justify-content: center;
-    width: 48px;
-    height: 48px;
-    border: 1px solid var(--white-16);
-    border-radius: 50%;
-    font-size: 20px;
-    line-height: 1;
-    transition: color 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
-
-    @include res(sm) {
-        width: 40px;
-        height: 40px;
-    }
-}
-
-.press-row:hover {
-    .press-row-title {
-        color: var(--primary);
-    }
-
-    .press-row-icon {
-        color: var(--primary);
-        border-color: var(--primary);
-        transform: translateY(3px);
-    }
+    gap: 16px 32px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .bio-contact-mail,
-    .press-row-title,
-    .press-row-icon {
+    .bio-contact-mail {
         transition: none;
-    }
-
-    .press-row:hover .press-row-icon {
-        transform: none;
     }
 }

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://don-pero.github.io/sitemap.xml
+Sitemap: https://donpero.it/sitemap.xml

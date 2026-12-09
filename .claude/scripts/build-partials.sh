@@ -7,7 +7,7 @@
 # Token nei partial:
 #   {{root}}           prefisso dei percorsi ("" o "/" in 404.html)
 #   {{header_class}}   classi extra sull'header (" m-0" in 404.html)
-#   {{active:X}}       " active" se la pagina corrente è X (home|video|bio)
+#   {{active:X}}       " active" se la pagina corrente è X (home|video|bio|press)
 #   {{current:X}}      ' aria-current="page"' se la pagina corrente è X
 #   {{dismiss:X}}      ' data-bs-dismiss="offcanvas"' se la pagina corrente è X (nel menu mobile chiude il menu invece di ricaricare)
 #   {{! ... }}         commento solo-sorgente, non finisce nelle pagine
@@ -21,10 +21,11 @@ PAGES = {
     "index.html": {"root": "",  "current": "home",  "header_class": ""},
     "video.html": {"root": "",  "current": "video", "header_class": ""},
     "bio.html":   {"root": "",  "current": "bio",   "header_class": ""},
+    "press.html": {"root": "",  "current": "press", "header_class": ""},
     "404.html":   {"root": "/", "current": None,    "header_class": " m-0"},
 }
 PARTIALS = ["header", "mobile-menu", "footer"]
-ITEMS = ("home", "video", "bio")
+ITEMS = ("home", "video", "bio", "press")
 check = "--check" in sys.argv[1:]
 
 def render(src, cfg):
