@@ -13,3 +13,4 @@ fi
 
 sass assets/scss/app.scss assets/css/styles.css "$@"
 [ "${1:-}" = "--watch" ] || echo "Creato assets/css/styles.css ($(wc -l < assets/css/styles.css | tr -d ' ') righe)"
+[ "${1:-}" = "--watch" ] || bash .claude/scripts/version-assets.sh

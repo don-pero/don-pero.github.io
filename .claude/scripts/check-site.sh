@@ -61,4 +61,8 @@ fi
 # Blocchi condivisi (header, menu mobile, footer) allineati a partials/
 bash "$(dirname "$0")/build-partials.sh" --check || echo "ATTENZIONE: blocchi condivisi modificati a mano: modifica partials/ e lancia build-partials.sh"
 
+# Codici di versione di CSS/JS (?v=) allineati ai file
+bash "$(dirname "$0")/version-assets.sh" --check || true
+
 exit 0
+
