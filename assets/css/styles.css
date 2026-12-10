@@ -8344,10 +8344,15 @@ button.animate-btn::after,
   font-size: 18px;
   line-height: 1.6;
   color: var(--white-64);
-  margin: 0 0 20px;
+  margin: 0 0 1.5em;
 }
 .bio-body p:last-child {
   margin-bottom: 0;
+}
+
+.bio-body strong {
+  font-weight: 600;
+  color: var(--white);
 }
 
 .bio-facts {
@@ -8792,7 +8797,11 @@ button.animate-btn::after,
   margin: 0;
 }
 .press-copy-text p + p {
-  margin-top: 1.1em;
+  margin-top: 1.5em;
+}
+.press-copy-text strong {
+  font-weight: 600;
+  color: var(--white);
 }
 .press-copy-text[hidden] {
   display: none;

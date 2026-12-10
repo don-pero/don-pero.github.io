@@ -260,7 +260,12 @@
     }
 
     p + p {
-        margin-top: 1.1em;
+        margin-top: 1.5em;
+    }
+
+    strong {
+        font-weight: 600;
+        color: var(--white);
     }
 
     &[hidden] {
