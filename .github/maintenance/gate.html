@@ -1,0 +1,26 @@
+    <!-- MANUTENZIONE (inserito dalla pubblicazione solo con il file MAINTENANCE): chi non ha l'anteprima va su /manutenzione.html.
+         Anteprima: aggiungi ?anteprima=CHIAVE a un indirizzo (resta attiva in questo browser); ?anteprima=off la toglie.
+         Non è una protezione vera: serve solo a fare prove sul sito live. -->
+    <script>
+        (function () {
+            var KEY = "donpero-anteprima", ok = false;
+            try {
+                var q = new URLSearchParams(location.search).get("anteprima");
+                if (q === "off") localStorage.removeItem(KEY);
+                else if (q === "hr3g0e1zlx") localStorage.setItem(KEY, "1");
+                ok = localStorage.getItem(KEY) === "1";
+            } catch (e) {}
+            if (!ok) {
+                document.documentElement.style.display = "none";
+                location.replace("/manutenzione.html");
+            } else {
+                document.addEventListener("DOMContentLoaded", function () {
+                    var b = document.createElement("a");
+                    b.href = "?anteprima=off";
+                    b.textContent = "● ANTEPRIMA · sito in manutenzione · esci";
+                    b.style.cssText = "position:fixed;left:12px;bottom:12px;z-index:99999;padding:8px 14px;border-radius:999px;background:#ff3b30;color:#fff;font:600 11px/1.2 Figtree,system-ui,sans-serif;letter-spacing:.08em;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.4)";
+                    document.body.appendChild(b);
+                });
+            }
+        })();
+    </script>

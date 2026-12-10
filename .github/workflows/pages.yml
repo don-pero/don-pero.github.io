@@ -35,6 +35,28 @@ jobs:
           rsync -a --exclude 'scss/' --exclude '*.map' --exclude 'icon/icomoon/demo*' --exclude 'images/demo/' assets _site/
           [ -f CNAME ] && cp CNAME _site/ || true
           touch _site/.nojekyll
+          # MANUTENZIONE: se nella root c'è il file MAINTENANCE, il sito resta pubblicato ma ogni pagina
+          # rimanda a /manutenzione.html ("TV fuori onda"), tranne con l'anteprima ?anteprima=CHIAVE
+          # (script in .github/maintenance/gate.html). Indirizzi inesistenti → manutenzione; Google bloccato.
+          if [ -f MAINTENANCE ]; then
+            echo "Modalità manutenzione attiva"
+            cp manutenzione.html _site/404.html
+            printf 'User-agent: *\nDisallow: /\n' > _site/robots.txt
+            rm -f _site/sitemap.xml
+            python3 - <<'GATE'
+          import glob
+          gate = open(".github/maintenance/gate.html", encoding="utf-8").read()
+          for f in glob.glob("_site/*.html"):
+              if f.endswith(("manutenzione.html", "404.html")):
+                  continue
+              html = open(f, encoding="utf-8").read()
+              assert "<head>" in html, f
+              open(f, "w", encoding="utf-8").write(html.replace("<head>", "<head>\n" + gate, 1))
+              print("Manutenzione:", f)
+          GATE
+          else
+            rm -f _site/manutenzione.html
+          fi
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
