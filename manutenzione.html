@@ -342,7 +342,7 @@
                 <li><a class="offair-ext" href="https://open.spotify.com/artist/4Ab9fmYLePECl2n9p8uY1k" target="_blank" rel="noopener">Spotify</a></li>
                 <li><a class="offair-ext" href="https://www.instagram.com/donperomusic/" target="_blank" rel="noopener">Instagram</a></li>
             </ul>
-            <button type="button" class="offair-sound caption" aria-pressed="false"><span class="offair-sound-dot" aria-hidden="true"></span><span class="offair-sound-label">AUDIO OFF</span></button>
+            <button type="button" class="offair-sound caption" aria-pressed="true"><span class="offair-sound-dot" aria-hidden="true"></span><span class="offair-sound-label">AUDIO ON</span></button>
         </div>
     </main>
 
@@ -386,12 +386,18 @@
             tick();
             setInterval(tick, 1000);
 
-            // Fruscio (Web Audio, nessun file): spento finché non si preme AUDIO
+            // Fruscio (Web Audio, nessun file): ACCESO di default, volume da sottofondo.
+            // I browser non fanno partire l'audio da soli: suona dal primo tocco/clic/tasto sulla pagina
+            // (iPhone accetta solo touchend/click/keydown). AUDIO OFF lo spegne (scelta ricordata nel browser).
+            var VOL = 0.008;
+            var STORE = "donpero-offair-audio";
             var AC = window.AudioContext || window.webkitAudioContext;
             var btn = document.querySelector(".offair-sound");
             var label = btn.querySelector(".offair-sound-label");
             if (!AC) { btn.hidden = true; return; }
             var actx = null, gain = null;
+            var on = true;
+            try { on = localStorage.getItem(STORE) !== "off"; } catch (e) {}
             function build() {
                 actx = new AC();
                 var len = actx.sampleRate * 2;
@@ -408,22 +414,35 @@
                 src.connect(hp); hp.connect(lp); lp.connect(gain); gain.connect(actx.destination);
                 src.start();
             }
-            function set(on) {
+            function sync() {
                 btn.setAttribute("aria-pressed", on ? "true" : "false");
                 label.textContent = on ? "AUDIO ON" : "AUDIO OFF";
+                if (!on && !actx) return;
                 if (on) {
                     // iPhone: suona anche col tasto silenzioso
                     try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}
                     if (!actx) build();
-                    if (actx.state !== "running") actx.resume();
+                    if (actx.state !== "running" && !document.hidden) { var r = actx.resume(); if (r && r.catch) r.catch(function () {}); }
                 }
-                if (gain) gain.gain.setTargetAtTime(on ? 0.03 : 0, actx.currentTime, 0.15);
+                gain.gain.setTargetAtTime(on ? VOL : 0, actx.currentTime, 0.4);
             }
-            btn.addEventListener("click", function () { set(btn.getAttribute("aria-pressed") !== "true"); });
+            // sblocco al primo gesto: riprova finché l'audio non suona davvero
+            var GESTURES = ["touchend", "click", "keydown"];
+            function unlock() {
+                if (on) sync();
+                if (actx && actx.state === "running") GESTURES.forEach(function (ev) { document.removeEventListener(ev, unlock, true); });
+            }
+            GESTURES.forEach(function (ev) { document.addEventListener(ev, unlock, true); });
+            btn.addEventListener("click", function () {
+                on = !on;
+                try { localStorage.setItem(STORE, on ? "on" : "off"); } catch (e) {}
+                sync();
+            });
             document.addEventListener("visibilitychange", function () {
                 if (!actx) return;
-                if (document.hidden) actx.suspend(); else if (btn.getAttribute("aria-pressed") === "true") actx.resume();
+                if (document.hidden) actx.suspend(); else if (on) sync();
             });
+            sync(); // prova subito (alcuni browser lo permettono, es. se il sito è già stato visitato)
         })();
     </script>
 </body>
