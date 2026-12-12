@@ -1,4 +1,4 @@
-# DONPERØ – sito ufficiale
+# DONPERO – sito ufficiale
 
 Sito statico (HTML/CSS/JS, nessun build per le pagine) pubblicato su **GitHub Pages**.
 

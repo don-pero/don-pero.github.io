@@ -33,7 +33,7 @@
     align-items: end;
 
     .davies-large {
-        // DONPERØ (7 lettere) è più largo di "DAVIES": misura ridotta
+        // DONPERO (7 lettere) è più largo di "DAVIES": misura ridotta
         // perché resti nella colonna sinistra senza coprire il testo a destra
         font-size: clamp(64px, 12vw, 176px);
         line-height: 0.9;
