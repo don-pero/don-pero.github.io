@@ -204,44 +204,7 @@
     }
 }
 
-/* 3. Citazione gigante */
-.bio-quote {
-    text-align: center;
-}
-
-.bio-quote-inner {
-    margin: 0;
-}
-
-.bio-quote-mark {
-    display: block;
-    font-size: 200px;
-    font-weight: 600;
-    line-height: 0.7;
-    height: 0.5em;
-    color: var(--primary);
-    margin-bottom: 24px;
-
-    @include res(md) {
-        font-size: 120px;
-    }
-}
-
-.bio-quote-text {
-    font-size: clamp(32px, 4.5vw, 64px);
-    line-height: 1.15;
-    font-weight: 500;
-    letter-spacing: -0.03em;
-    max-width: 1000px;
-    margin: 0 auto;
-}
-
-.bio-quote-source {
-    margin: 32px 0 0;
-    color: var(--white-64);
-}
-
-/* 4. Tappe: orizzontali (>= lg), verticali (< lg) */
+/* 3. Tappe: orizzontali (>= lg), verticali (< lg) */
 .bio-steps {
     list-style: none;
     margin: 0;
