@@ -23,11 +23,11 @@
 
     <!-- font -->
     <link rel="preload" as="font" type="font/woff2" href="assets/fonts/figtree/figtree-latin.woff2" crossorigin>
-    <link rel="stylesheet" href="assets/fonts/fonts.css?v=2b4c286c">
+    <link rel="stylesheet" href="assets/fonts/fonts.css?v=3778ed71">
     <link rel="stylesheet" href="assets/icon/icomoon/style.css">
     <!-- css -->
     <link rel="stylesheet" href="assets/css/bootstrap.min.css">
-    <link rel="stylesheet" type="text/css" href="assets/css/styles.css?v=39e0629b">
+    <link rel="stylesheet" type="text/css" href="assets/css/styles.css?v=bd78f5d5">
 
     <!-- Favicon and Touch Icons  -->
     <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -76,6 +76,7 @@
                                     <li class="menu-item"><a href="video.html" class="item-link link text-caption active" aria-current="page"><span>02 /</span>VIDEO</a></li>
                                     <li class="menu-item"><a href="bio.html" class="item-link link text-caption"><span>03 /</span>BIO</a></li>
                                     <li class="menu-item"><a href="press.html" class="item-link link text-caption"><span>04 /</span>PRESS</a></li>
+                                    <li class="menu-item"><a href="galleria.html" class="item-link link text-caption"><span>05 /</span>ARCHIVIO</a></li>
                                 </ul>
                             </div>
                         </div>
@@ -104,9 +105,10 @@
                     <!-- Fruscio della neve TV: acceso/spento (videos.js) -->
                     <button type="button" class="tv-sound text-caption" aria-pressed="true">AUDIO ON</button>
                     <div class="video-filters" role="group" aria-label="Filtra per serie">
-                        <button type="button" class="video-filter text-caption active" aria-pressed="true" data-filter="all">TUTTI</button>
-                        <!-- Un pulsante per serie: data-filter = valore esatto del campo "tipo" in videos-data.js -->
-                        <button type="button" class="video-filter text-caption" aria-pressed="false" data-filter="THE ULTRA DREAMER PROTOCOL">THE ULTRA DREAMER PROTOCOL</button>
+                        <!-- Niente "TUTTI": si mostra sempre l'ultima serie (pulsante con "active", è quello caricato all'apertura).
+                             Un pulsante per serie: data-filter = valore esatto del campo "tipo" in videos-data.js.
+                             I canali senza "tipo" (IN ARRIVO) compaiono in ogni serie. -->
+                        <button type="button" class="video-filter text-caption active" aria-pressed="true" data-filter="THE ULTRA DREAMER PROTOCOL">THE ULTRA DREAMER PROTOCOL</button>
                     </div>
                 </div>
                 <div class="tv-layout">
@@ -123,10 +125,6 @@
                         <h2 class="tv-now-title"></h2>
                         <p class="tv-now-meta text-caption"></p>
                         <p class="tv-sheet-desc" hidden></p>
-                        <div class="tv-sheet-tracks" hidden>
-                            <p class="tv-sheet-label text-caption">SCALETTA</p>
-                            <ol class="tv-tracks" role="list"></ol>
-                        </div>
                     </section>
                     <aside class="tv-channels" aria-label="Canali">
                         <p class="tv-channels-label text-caption">CANALI</p>
@@ -163,6 +161,7 @@
                                 <li><a href="video.html" class="footer-nav-link link" aria-current="page">Video</a></li>
                                 <li><a href="bio.html" class="footer-nav-link link">Bio</a></li>
                                 <li><a href="press.html" class="footer-nav-link link">Press</a></li>
+                                <li><a href="galleria.html" class="footer-nav-link link">Archivio</a></li>
                             </ul>
                         </div>
                         <div class="col-6 col-sm-2 col-md-1">
@@ -295,6 +294,26 @@
                                     </a>
                                 </div>
                             </li>
+                            <li>
+                                <div class="item">
+                                    <a href="galleria.html" class="mb-menu-link text-display-1">
+                                        <span class="text">Archivio</span>
+                                        <div class="infiniteSlide_text_main">
+                                            <div class="infiniteSlide infiniteSlide_text" data-clone="5">
+                                                <p class="text-body-2 letter-space--1">
+                                                    <span class="text-primary">//</span> Vai all'Archivio
+                                                </p>
+                                                <p class="text-body-2 letter-space--1">
+                                                    <span class="text-primary">//</span> Vai all'Archivio
+                                                </p>
+                                                <p class="text-body-2 letter-space--1">
+                                                    <span class="text-primary">//</span> Vai all'Archivio
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </li>
                         </ul>
                     </div>
                     <div class="canvas_foot">
@@ -326,8 +345,8 @@
     <script src="assets/js/infinityslide.js"></script>
     <script src="assets/js/gsapAnimation.js?v=6103a1dc"></script>
     <script src="assets/js/main.js?v=a026464c"></script>
-    <script src="assets/js/videos-data.js?v=259f726b"></script>
-    <script src="assets/js/videos.js?v=8922eed6"></script>
+    <script src="assets/js/videos-data.js?v=847c8861"></script>
+    <script src="assets/js/videos.js?v=7adeed70"></script>
 </body>
 
 </html>

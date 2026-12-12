@@ -467,7 +467,7 @@
             background-blend-mode: luminosity;
             max-height: 666px;
             aspect-ratio: calc(533/666);
-            filter: grayscale(100%);
+            // foto della Bio in home: a colori (niente filtro B/N del template, su richiesta)
         }
 
         .overlay {
@@ -1871,6 +1871,11 @@
         font-weight: 550;
         letter-spacing: -0.05em;
         margin-bottom: 16px;
+
+        // "TRASMISSIONI SONORE": parole lunghe in maiuscolo, nella colonna stretta accanto al player
+        @include res(lg, min) {
+            font-size: clamp(40px, 3.9vw, 72px);
+        }
     }
 
     .listen-sub {
@@ -1907,6 +1912,11 @@
             &:hover,
             &:hover::after {
                 color: var(--primary);
+            }
+
+            // segnaposto (link non ancora disponibile)
+            &[aria-disabled="true"] {
+                opacity: 0.35;
             }
         }
     }
@@ -1966,16 +1976,195 @@
         box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.45);
     }
 
-    // più alto del minimo Spotify (352px): mostra più brani della lista
-    .listen-embed {
-        display: block;
-        width: 100%;
-        height: 500px;
-        border: 0;
+    // Uscite: copertine che aprono Spotify (album grande a sinistra, singoli impilati a destra)
+    .listen-releases {
+        list-style: none;
+        margin: 0;
+        padding: 10px;
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 10px;
 
-        @include res(md) {
-            height: 440px;
+        @include res(sm) {
+            grid-template-columns: 1fr 1fr;
+            padding: 8px;
+            gap: 8px;
         }
+    }
+
+    .listen-release {
+        position: relative;
+        min-width: 0;
+
+        &.is-featured {
+            grid-row: span 2;
+
+            @include res(sm) {
+                grid-row: auto;
+                grid-column: 1 / -1;
+            }
+
+            .listen-release-title {
+                font-size: clamp(24px, 2.6vw, 40px);
+            }
+        }
+    }
+
+    .listen-release-link {
+        position: relative;
+        display: block;
+        height: 100%;
+        border-radius: 10px;
+        overflow: hidden;
+        background: #000;
+        color: var(--white);
+
+        &::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.6) 40%, transparent 72%);
+            pointer-events: none;
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+    }
+
+    .listen-release-cover {
+        display: block;
+        height: 100%;
+
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            transition: transform 0.6s ease, filter 0.6s ease;
+        }
+    }
+
+    // titolo, tipo · anno e icone delle piattaforme sopra la copertina (la copertina apre Spotify,
+    // le icone sono link a parte: il resto dell'area lascia passare il clic alla copertina)
+    .listen-release-info {
+        position: absolute;
+        left: 14px;
+        right: 14px;
+        bottom: 12px;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        min-width: 0;
+        pointer-events: none;
+    }
+
+    .listen-platforms {
+        list-style: none;
+        margin: 8px 0 0;
+        padding: 0;
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 6px;
+        pointer-events: auto;
+        width: fit-content;
+
+        // copertine piccole (singoli): icone più piccole, sempre su una riga
+        .listen-release:not(.is-featured) & {
+            gap: 4px;
+            margin-top: 6px;
+
+            .listen-platform {
+                width: 24px;
+                height: 24px;
+
+                svg {
+                    width: 11px;
+                    height: 11px;
+                }
+            }
+        }
+    }
+
+    .listen-release:not(.is-featured) .listen-release-info {
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+    }
+
+    .listen-platform {
+        width: 30px;
+        height: 30px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        border-radius: 50%;
+        background: rgba(0, 0, 0, 0.55);
+        color: var(--white);
+        transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+
+        svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        &:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #000;
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        &[aria-disabled="true"] {
+            opacity: 0.35;
+            pointer-events: none;
+        }
+
+        @include res(sm) {
+            width: 28px;
+            height: 28px;
+
+            svg {
+                width: 13px;
+                height: 13px;
+            }
+        }
+    }
+
+    .listen-release-title {
+        font-size: 18px;
+        font-weight: 550;
+        line-height: 1;
+        letter-spacing: -0.02em;
+        text-transform: uppercase;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .listen-release-meta {
+        color: var(--white-64);
+        letter-spacing: 0.08em;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .listen-release-link:hover,
+    .listen-release-link:focus-visible {
+        .listen-release-cover img {
+            transform: scale(1.05);
+            filter: brightness(1.08);
+        }
+
     }
 
     .listen-placeholder {
@@ -2036,8 +2225,14 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-        .listen-also a::after {
+        .listen-also a::after,
+        .listen-release-cover img,
+        .listen-platform {
             transition: none;
+        }
+
+        .listen-release-link:hover .listen-release-cover img {
+            transform: none;
         }
 
         .listen-rec {

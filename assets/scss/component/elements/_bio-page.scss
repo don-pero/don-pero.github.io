@@ -251,3 +251,250 @@
         transition: none;
     }
 }
+
+/* 3. Interviste: carosello (scroll-snap nativo) di video con citazione sotto.
+   Markup in bio.html, schede generate da interviste.js. */
+.bio-interviews {
+    border-top: 1px solid var(--white-16);
+    overflow: hidden; // il carosello sborda a destra fino al bordo dello schermo
+}
+
+.interviews-nav {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    &[hidden] {
+        display: none;
+    }
+}
+
+.interviews-arrow {
+    width: 52px;
+    height: 52px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 1px solid var(--white-16);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--white);
+    font-size: 20px;
+    cursor: pointer;
+    transition: border-color 0.3s ease, color 0.3s ease, opacity 0.3s ease;
+
+    &:hover:not(:disabled) {
+        border-color: var(--primary);
+        color: var(--primary);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--primary);
+        outline-offset: 3px;
+    }
+
+    &:disabled {
+        opacity: 0.3;
+        cursor: default;
+    }
+}
+
+.interviews-count {
+    min-width: 64px;
+    margin: 0;
+    text-align: center;
+    color: var(--white-64);
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    letter-spacing: 0.06em;
+}
+
+.interviews-track {
+    --gap: 32px;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - var(--gap)) / 2); // due schede intere su desktop
+    gap: var(--gap);
+    margin: 0;
+    padding: 0 0 8px;
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--primary);
+        outline-offset: 6px;
+    }
+
+    @include res(lg) {
+        grid-auto-columns: 78%; // si intravede la scheda successiva
+    }
+
+    @include res(md) {
+        --gap: 16px;
+        grid-auto-columns: 88%;
+    }
+}
+
+.interview {
+    min-width: 0;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Video 16:9 in cornice scura stile TV del sito */
+.interview-video {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border: 1px solid var(--white-16);
+    border-radius: 16px;
+    overflow: hidden;
+    background: #0b0b0b;
+    box-shadow: 0 0 60px color-mix(in srgb, var(--primary) 10%, transparent);
+
+    // righe VHS leggere (non bloccano i clic)
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.12) 0, rgba(0, 0, 0, 0.12) 1px, transparent 1px, transparent 3px);
+    }
+
+    &:has(.interview-iframe)::after {
+        display: none;
+    }
+}
+
+.interview-play {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: #000;
+    cursor: pointer;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: brightness(0.8);
+        transition: transform 0.6s ease, filter 0.6s ease;
+    }
+
+    &:hover img,
+    &:focus-visible img {
+        transform: scale(1.03);
+        filter: brightness(0.95);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--primary);
+        outline-offset: -4px;
+    }
+}
+
+.interview-play-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: var(--primary);
+    transform: translate(-50%, -50%);
+    transition: transform 0.3s ease;
+
+    &::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 22px;
+        height: 24px;
+        background: #000;
+        clip-path: polygon(0 0, 100% 50%, 0 100%);
+        transform: translate(-38%, -50%);
+    }
+
+    .interview-play:hover & {
+        transform: translate(-50%, -50%) scale(1.08);
+    }
+}
+
+.interview-iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* Segnaposto "VIDEO IN ARRIVO": neve TV leggera */
+.interview-soon {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(circle at 30% 20%, rgba(var(--primary-rgb), 0.14), transparent 60%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E"),
+        #0b0b0b;
+}
+
+.interview-soon-label {
+    padding: 8px 16px;
+    background: rgba(0, 0, 0, 0.72);
+    color: var(--white-64);
+    letter-spacing: 0.3em;
+}
+
+/* Citazione sotto il video */
+.interview-quote {
+    margin: 28px 0 0;
+    padding: 0 0 0 20px;
+    border-left: 2px solid var(--primary);
+
+    p {
+        margin: 0;
+        font-size: clamp(20px, 1.8vw, 26px);
+        line-height: 1.35;
+        font-weight: 500;
+        letter-spacing: -0.01em;
+        color: var(--white);
+    }
+
+    @include res(md) {
+        margin-top: 20px;
+        padding-left: 16px;
+    }
+}
+
+.interview-source {
+    margin-top: 14px;
+    color: var(--white-64);
+    letter-spacing: 0.08em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .interviews-track {
+        scroll-behavior: auto;
+    }
+
+    .interview-play img,
+    .interview-play-icon,
+    .interviews-arrow {
+        transition: none;
+    }
+}

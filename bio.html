@@ -23,11 +23,11 @@
 
     <!-- font -->
     <link rel="preload" as="font" type="font/woff2" href="assets/fonts/figtree/figtree-latin.woff2" crossorigin>
-    <link rel="stylesheet" href="assets/fonts/fonts.css?v=2b4c286c">
+    <link rel="stylesheet" href="assets/fonts/fonts.css?v=3778ed71">
     <link rel="stylesheet" href="assets/icon/icomoon/style.css">
     <!-- css -->
     <link rel="stylesheet" href="assets/css/bootstrap.min.css">
-    <link rel="stylesheet" type="text/css" href="assets/css/styles.css?v=39e0629b">
+    <link rel="stylesheet" type="text/css" href="assets/css/styles.css?v=bd78f5d5">
 
     <!-- Favicon and Touch Icons  -->
     <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -76,6 +76,7 @@
                                     <li class="menu-item"><a href="video.html" class="item-link link text-caption"><span>02 /</span>VIDEO</a></li>
                                     <li class="menu-item"><a href="bio.html" class="item-link link text-caption active" aria-current="page"><span>03 /</span>BIO</a></li>
                                     <li class="menu-item"><a href="press.html" class="item-link link text-caption"><span>04 /</span>PRESS</a></li>
+                                    <li class="menu-item"><a href="galleria.html" class="item-link link text-caption"><span>05 /</span>ARCHIVIO</a></li>
                                 </ul>
                             </div>
                         </div>
@@ -136,7 +137,27 @@
             </div>
         </section>
 
-        <!-- 3. Per stampa e booking (rimando alla pagina Press kit) -->
+        <!-- 3. Interviste: carosello di video YouTube con una citazione sotto.
+             Dati in assets/js/interviste-data.js (render e frecce in interviste.js). -->
+        <section class="bio-block bio-interviews" id="interviste" aria-labelledby="intervisteTitle">
+            <div class="container">
+                <div class="bio-block-head">
+                    <div>
+                        <p class="bio-kicker text-caption"><span class="br-dot"></span>ABOUT ME</p>
+                        <h2 class="bio-block-title" id="intervisteTitle">Interviste</h2>
+                    </div>
+                    <div class="interviews-nav">
+                        <button type="button" class="interviews-arrow interviews-prev" aria-label="Intervista precedente">←</button>
+                        <p class="interviews-count text-caption" aria-live="polite">01 / 03</p>
+                        <button type="button" class="interviews-arrow interviews-next" aria-label="Intervista successiva">→</button>
+                    </div>
+                </div>
+                <ul class="interviews-track" role="list" aria-label="Interviste" tabindex="0"></ul>
+                <noscript><p class="bio-block-sub">Attiva JavaScript per vedere le interviste.</p></noscript>
+            </div>
+        </section>
+
+        <!-- 4. Per stampa e booking (rimando alla pagina Press kit) -->
         <section class="bio-block bio-presslink" id="pressKit">
             <div class="container">
                 <h2 class="bio-block-title">Per stampa e booking</h2>
@@ -175,6 +196,7 @@
                                 <li><a href="video.html" class="footer-nav-link link">Video</a></li>
                                 <li><a href="bio.html" class="footer-nav-link link" aria-current="page">Bio</a></li>
                                 <li><a href="press.html" class="footer-nav-link link">Press</a></li>
+                                <li><a href="galleria.html" class="footer-nav-link link">Archivio</a></li>
                             </ul>
                         </div>
                         <div class="col-6 col-sm-2 col-md-1">
@@ -307,6 +329,26 @@
                                     </a>
                                 </div>
                             </li>
+                            <li>
+                                <div class="item">
+                                    <a href="galleria.html" class="mb-menu-link text-display-1">
+                                        <span class="text">Archivio</span>
+                                        <div class="infiniteSlide_text_main">
+                                            <div class="infiniteSlide infiniteSlide_text" data-clone="5">
+                                                <p class="text-body-2 letter-space--1">
+                                                    <span class="text-primary">//</span> Vai all'Archivio
+                                                </p>
+                                                <p class="text-body-2 letter-space--1">
+                                                    <span class="text-primary">//</span> Vai all'Archivio
+                                                </p>
+                                                <p class="text-body-2 letter-space--1">
+                                                    <span class="text-primary">//</span> Vai all'Archivio
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </li>
                         </ul>
                     </div>
                     <div class="canvas_foot">
@@ -338,6 +380,8 @@
     <script src="assets/js/infinityslide.js"></script>
     <script src="assets/js/gsapAnimation.js?v=6103a1dc"></script>
     <script src="assets/js/main.js?v=a026464c"></script>
+    <script src="assets/js/interviste-data.js?v=8f9fc764"></script>
+    <script src="assets/js/interviste.js?v=a80dd71b"></script>
 </body>
 
 </html>

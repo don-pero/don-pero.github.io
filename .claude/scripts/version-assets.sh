@@ -8,7 +8,7 @@ cd "$(dirname "$0")/../.." || exit 1
 exec python3 -I - "$@" <<'PY'
 import glob, hashlib, re, sys
 ASSETS = ["assets/css/styles.css", "assets/fonts/fonts.css", "assets/js/gsapAnimation.js", "assets/js/main.js",
-          "assets/js/press.js", "assets/js/videos.js", "assets/js/videos-data.js"]
+          "assets/js/press.js", "assets/js/galleria.js", "assets/js/galleria-data.js", "assets/js/videos.js", "assets/js/videos-data.js", "assets/js/interviste.js", "assets/js/interviste-data.js"]
 check = "--check" in sys.argv[1:]
 ver = {a: hashlib.md5(open(a, "rb").read()).hexdigest()[:8] for a in ASSETS}
 bad = []

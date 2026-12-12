@@ -59,8 +59,6 @@
     var nowInfo = document.querySelector(".tv-sheet");
     var sheetCh = document.querySelector(".tv-sheet-ch");
     var sheetDesc = document.querySelector(".tv-sheet-desc");
-    var sheetTracks = document.querySelector(".tv-sheet-tracks");
-    var tracksList = document.querySelector(".tv-tracks");
     if (!tv || !player || !listEl) return;
 
     var reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -82,7 +80,10 @@
                 thumb = PH_VIDEO;
             }
             var chThumb = (info && info.source === "youtube" && !v.copertina) ? "https://i.ytimg.com/vi/" + info.id + "/mqdefault.jpg" : thumb;
-            return { v: v, n: i, info: info, thumb: thumb, fallback: fallback, chThumb: chThumb };
+            // Il video non si riproduce sul sito: lo schermo mostra la copertina e rimanda al post.
+            // Destinazione = campo "instagram", altrimenti un "link" web (http…). Senza: canale "IN ARRIVO".
+            var href = [v.instagram, v.link, v.youtube].filter(function (u) { return typeof u === "string" && /^https?:\/\//i.test(u.trim()); })[0] || "";
+            return { v: v, n: i, info: href ? (info || { source: "instagram" }) : null, href: href.trim(), cover: v.copertina || "", thumb: thumb, fallback: fallback, chThumb: chThumb };
         });
 
     var shown = [];
@@ -90,10 +91,8 @@
     var switchTimer = 0;
 
     function sourceName(it) {
-        if (!it.info) return "";
-        if (it.info.source === "youtube") return "YOUTUBE";
-        if (it.info.source === "instagram") return "INSTAGRAM";
-        return it.v.instagram ? "INSTAGRAM" : "";
+        if (!it.href) return "";
+        return /youtu\.?be/i.test(it.href) ? "YOUTUBE" : "INSTAGRAM";
     }
     function metaParts(it) {
         return [it.v.tipo ? String(it.v.tipo).toUpperCase() : "", it.v.anno, it.v.durata].filter(Boolean);
@@ -103,10 +102,9 @@
         var meta = [it.v.tipo ? String(it.v.tipo).toUpperCase() : "", it.v.anno].filter(Boolean).map(esc).join(" · ");
         var src = sourceName(it);
         if (src) meta += (meta ? " · " : "") + '<span class="tv-source">' + src + '</span>';
-        return '<li><button type="button" class="tv-channel' + (active ? " is-active" : "") + (it.info ? "" : " is-soon") +
+        return '<li><button type="button" class="tv-channel' + (active ? " is-active" : "") + (it.href ? "" : " is-soon") +
             '" aria-pressed="' + (active ? "true" : "false") + '" data-index="' + it.n + '">' +
             '<span class="tv-ch-num text-caption">CH ' + pad(it.n + 1) + '</span>' +
-            '<span class="tv-ch-thumb" aria-hidden="true"><img src="' + esc(it.chThumb) + '" alt="" loading="lazy"></span>' +
             '<span class="tv-ch-main"><span class="tv-ch-title">' + esc(it.v.titolo) + '</span>' +
             '<span class="tv-ch-meta text-caption">' + meta + '</span></span></button></li>';
     }
@@ -154,15 +152,16 @@
         noiseRaf = requestAnimationFrame(loop);
     }
 
-    // Fruscio della neve TV (Web Audio, nessun file): basso e filtrato, solo mentre
-    // si vede la copertina, la TV è sullo schermo e la scheda del browser è attiva.
+    // Fruscio della neve TV (Web Audio, nessun file): SOLO un breve colpo di statico
+    // al cambio canale (niente fruscio continuo, su richiesta), se la TV è sullo schermo
+    // e la scheda del browser è attiva.
     // I browser bloccano l'audio senza interazione: parte al primo clic/tasto sulla pagina.
     // Pulsante .tv-sound per spegnerlo (scelta ricordata in localStorage).
     var sound = (function () {
         var AC = window.AudioContext || window.webkitAudioContext;
         var btn = document.querySelector(".tv-sound");
         if (!AC) { if (btn) btn.hidden = true; return { sync: function () {}, burst: function () {} }; }
-        var KEY = "donpero-tv-audio", BASE = 0.018, PEAK = 0.06;
+        var KEY = "donpero-tv-audio", BASE = 0, PEAK = 0.06; // BASE = fruscio continuo (spento)
         var enabled = true;
         try { enabled = localStorage.getItem(KEY) !== "off"; } catch (e) {}
         var ctx = null, gain = null, unlocked = false, inView = true;
@@ -253,26 +252,30 @@
     })();
 
     function showPlayer(it) {
-        // Copertina "interferenza" generata dal sito: solo il titolo che sfarfalla
-        // (neve grigia, righe e banda che scorre sono CSS). Si avvia cliccando lo schermo. Le immagini restano per la lista canali.
+        // Schermo: la copertina del video (se c'è) oppure la neve con il titolo che sfarfalla.
+        // Tutto lo schermo è un link al post (si apre in una nuova scheda): il video non parte sul sito.
         var title = esc(it.v.titolo);
-        var h = '<div class="tv-card" aria-hidden="true">' +
+        var cover = it.href && it.cover;
+        var go = sourceName(it) === "YOUTUBE" ? "YOUTUBE ↗" : "INSTAGRAM ↗";
+        var h = '<div class="tv-card' + (cover ? " tv-card--cover" : "") + '" aria-hidden="true">' +
             '<canvas class="tv-card-noise"></canvas>' +
+            (cover ? '<img class="tv-card-cover" src="' + esc(it.cover) + '" alt="">' : "") +
             '<span class="tv-card-roll"></span>' +
-            // Con un video da guardare, in hover il titolo diventa "PLAY NOW" (CSS)
-            '<span class="tv-card-title">' + (it.info
-                ? '<span class="tv-card-name">' + title + '</span><span class="tv-card-hover">PLAY NOW</span>'
+            // Con un link, in hover il titolo diventa "INSTAGRAM ↗" (CSS); con la copertina il titolo non si vede
+            '<span class="tv-card-title">' + (it.href
+                ? '<span class="tv-card-name">' + title + '</span><span class="tv-card-hover">' + go + '</span>'
                 : title) + '</span>' +
             '</div>';
-        if (it.info) h += '<button type="button" class="tv-play" aria-label="Riproduci «' + esc(it.v.titolo) + '»"></button>';
+        if (it.href) h += '<a class="tv-play" href="' + esc(it.href) + '" target="_blank" rel="noopener" aria-label="Guarda «' + esc(it.v.titolo) + '» su ' + (go === "YOUTUBE ↗" ? "YouTube" : "Instagram") + ' (si apre in una nuova scheda)"></a>';
+        tv.classList.toggle("has-cover", !!cover);
         player.innerHTML = h;
         startNoise(player.querySelector(".tv-card-noise"));
         tv.classList.remove("is-playing");
         sound.sync();
-        tv.classList.toggle("is-nosignal", !it.info);
+        tv.classList.toggle("is-nosignal", !it.href);
         applyFormat(it);
         if (osd) osd.textContent = "CH " + pad(it.n + 1);
-        if (nowLabel) nowLabel.textContent = it.info ? "ON AIR" : "OFF AIR";
+        if (nowLabel) nowLabel.textContent = it.href ? "ON AIR" : "OFF AIR";
         if (sheetCh) sheetCh.textContent = "CH " + pad(it.n + 1);
         nowTitle.textContent = it.v.titolo;
         if (sheetDesc) {
@@ -280,80 +283,19 @@
             sheetDesc.textContent = d;
             sheetDesc.hidden = !d;
         }
-        if (sheetTracks && tracksList) {
-            tracksList.textContent = "";
-            var tr = Array.isArray(it.v.scaletta) ? it.v.scaletta : [];
-            tr.forEach(function (t, k) {
-                if (!t || !t.brano) return;
-                var li = document.createElement("li");
-                li.className = "tv-track";
-                [["tv-track-n text-caption", pad(k + 1)], ["tv-track-title", t.brano], ["tv-track-artist text-caption", t.artista || ""]].forEach(function (c) {
-                    var sp = document.createElement("span");
-                    sp.className = c[0];
-                    sp.textContent = c[1];
-                    li.appendChild(sp);
-                });
-                tracksList.appendChild(li);
-            });
-            sheetTracks.hidden = !tracksList.children.length;
-        }
         var src = sourceName(it);
         var oldLink = nowInfo && nowInfo.querySelector(".tv-ig-link");
         if (oldLink) oldLink.remove();
-        if (nowInfo && it.v.instagram && /^https?:\/\//i.test(it.v.instagram)) {
+        if (nowInfo && it.href) {
             var a = document.createElement("a");
             a.className = "tv-ig-link text-caption link";
-            a.href = it.v.instagram;
+            a.href = it.href;
             a.target = "_blank";
             a.rel = "noopener";
-            a.textContent = "GUARDA SU INSTAGRAM ↗";
+            a.textContent = "GUARDA SU " + (sourceName(it) || "INSTAGRAM") + " ↗";
             nowInfo.appendChild(a);
         }
         nowMeta.innerHTML = metaParts(it).map(esc).join(" · ") + (src ? (metaParts(it).length ? " · " : "") + '<span class="tv-source">' + src + '</span>' : "");
-    }
-
-    function play(it) {
-        if (!it || !it.info) return;
-        if (it.info.source === "file") {
-            var vid = document.createElement("video");
-            vid.className = "tv-video";
-            vid.src = it.info.src;
-            vid.controls = true;
-            vid.setAttribute("playsinline", "");
-            vid.setAttribute("preload", "auto");
-            vid.autoplay = true;
-            vid.addEventListener("loadedmetadata", function () {
-                if (vid.videoHeight > vid.videoWidth) {
-                    vid.classList.add("tv-video--vertical");
-                    tv.classList.add("is-vertical");
-                }
-            });
-            vid.addEventListener("ended", function () { if (current === it) showPlayer(it); });
-            player.innerHTML = "";
-            player.appendChild(vid);
-            tv.classList.add("is-playing");
-            sound.sync();
-            var pp = vid.play();
-            if (pp && pp.catch) pp.catch(function () {});
-            return;
-        }
-        var iframe = document.createElement("iframe");
-        iframe.className = "tv-iframe";
-        iframe.title = it.v.titolo;
-        iframe.setAttribute("allow", "autoplay; encrypted-media; picture-in-picture; fullscreen");
-        iframe.setAttribute("allowfullscreen", "");
-        if (it.info.source === "youtube") {
-            iframe.src = "https://www.youtube-nocookie.com/embed/" + it.info.id + "?autoplay=1&rel=0";
-        } else {
-            iframe.className += " tv-iframe--vertical";
-            iframe.setAttribute("scrolling", "no");
-            iframe.src = "https://www.instagram.com/" + (it.info.kind === "p" ? "p" : "reel") + "/" + it.info.id + "/embed/";
-            tv.classList.add("is-vertical");
-        }
-        player.innerHTML = "";
-        player.appendChild(iframe);
-        tv.classList.add("is-playing");
-        sound.sync();
     }
 
     function markActive() {
@@ -391,7 +333,7 @@
     }
 
     function renderList(f) {
-        shown = list.filter(function (it) { return f === "all" || it.v.tipo === f; });
+        shown = list.filter(function (it) { return f === "all" || !it.v.tipo || it.v.tipo === f; });
         listEl.innerHTML = shown.map(function (it) { return channelHtml(it, current === it); }).join("");
         if (countEl) countEl.textContent = "— " + pad(shown.length) + " CANALI";
         emptyMsg.textContent = list.length ? "Nessun video in questa categoria" : "Nessun video disponibile per ora";
@@ -419,7 +361,9 @@
         return;
     }
 
-    renderList("all");
+    // All'apertura: la serie del pulsante attivo (l'ultima), oppure tutti se non ci sono pulsanti
+    var startFilter = document.querySelector(".video-filter.active");
+    renderList(startFilter ? startFilter.getAttribute("data-filter") : "all");
 
     // Cambio canale e riproduzione
     listEl.addEventListener("click", function (e) {
@@ -428,10 +372,6 @@
         var it = list[+b.getAttribute("data-index")];
         if (it && it !== current) select(it, false);
         else if (it && !tv.classList.contains("is-playing")) scrollToTv();
-    });
-    player.addEventListener("click", function (e) {
-        var b = e.target.closest ? e.target.closest(".tv-play") : null;
-        if (b) play(current);
     });
 
     // Frecce su/giù tra i canali
