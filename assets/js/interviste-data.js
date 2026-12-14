@@ -21,24 +21,10 @@
  */
 var INTERVISTE = [
     {
-        youtube: "",
-        titolo: "[Titolo intervista 1]",
+        youtube: "https://www.youtube.com/watch?v=ZeZGTvegh64",
+        titolo: "Puntata live al Welcome Home",
         citazione: "[Citazione dall'intervista: una frase breve e forte, detta da DONPERO.]",
-        fonte: "[Testata / canale]",
-        anno: "[Anno]"
-    },
-    {
-        youtube: "",
-        titolo: "[Titolo intervista 2]",
-        citazione: "[Citazione dall'intervista: una frase breve e forte, detta da DONPERO.]",
-        fonte: "[Testata / canale]",
-        anno: "[Anno]"
-    },
-    {
-        youtube: "",
-        titolo: "[Titolo intervista 3]",
-        citazione: "[Citazione dall'intervista: una frase breve e forte, detta da DONPERO.]",
-        fonte: "[Testata / canale]",
-        anno: "[Anno]"
+        fonte: "If You Wanna Be My Lover podcast",
+        anno: "2026"
     }
 ];

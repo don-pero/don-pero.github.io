@@ -38,23 +38,65 @@
     margin: 0;
 }
 
+.disco-side {
+    display: flex;
+    align-items: flex-end;
+    gap: 24px 32px;
+    flex-wrap: wrap;
+}
+
+.disco-nav {
+    display: flex;
+    gap: 12px;
+
+    &[hidden] {
+        display: none;
+    }
+
+    // su tablet e telefono si scorre col dito: niente frecce
+    @include res(md) {
+        display: none;
+    }
+}
+
+// carosello a scorrimento orizzontale (scroll-snap nativo, frecce in assets/js/disco.js)
 .disco-grid {
+    --gap: 32px;
     list-style: none;
     margin: 0;
-    padding: 0;
+    padding: 0 0 8px;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 40px 32px;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 2 * var(--gap)) / 3); // tre schede intere su desktop
+    gap: var(--gap);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--primary);
+        outline-offset: 6px;
+    }
 
     @include res(lg) {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 36px 24px;
+        --gap: 24px;
+        grid-auto-columns: 40%; // si intravede la scheda successiva
     }
 
-    // telefono: due colonne compatte (con una sola colonna la sezione diventerebbe lunghissima)
-    @include res(sm) {
-        gap: 32px 14px;
+    @include res(md) {
+        --gap: 16px;
+        grid-auto-columns: 62%;
     }
+}
+
+.disco-item {
+    scroll-snap-align: start;
 }
 
 .disco-card {
@@ -155,6 +197,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .disco-grid {
+        scroll-behavior: auto;
+    }
+
     .disco-cover img,
     .disco-link {
         transition: none;
