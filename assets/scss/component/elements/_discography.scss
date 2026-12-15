@@ -2,8 +2,21 @@
 
 /* ---------- Home: sezione Musica / Produzioni (#musicaScroll) ----------
    Griglia di uscite: copertina, tipo · anno, titolo, artisti e link alle piattaforme. */
+// fascia leggermente più chiara con stacco sopra e sotto, su tutti gli schermi,
+// per non confonderla con "Ascolta ora". Stessi ingredienti del sito: nero,
+// linee --white-16 e alone --primary (come la cornice ON AIR).
 .section-disco {
     border-top: 1px solid var(--white-16);
+    border-bottom: 1px solid var(--white-16);
+    background:
+        radial-gradient(ellipse 70% 45% at 50% 0%, rgba(var(--primary-rgb), 0.07) 0%, transparent 70%),
+        rgba(255, 255, 255, 0.05);
+
+    @include res(md) {
+        background:
+            radial-gradient(ellipse 90% 40% at 50% 0%, rgba(var(--primary-rgb), 0.07) 0%, transparent 70%),
+            rgba(255, 255, 255, 0.05);
+    }
 }
 
 .disco-head {
@@ -89,9 +102,10 @@
         grid-auto-columns: 40%; // si intravede la scheda successiva
     }
 
+    // telefono: schede piccole, quasi due per schermata (uno "scaffale" da scorrere)
     @include res(md) {
-        --gap: 16px;
-        grid-auto-columns: 62%;
+        --gap: 14px;
+        grid-auto-columns: 44%;
     }
 }
 

@@ -24,6 +24,12 @@ La documentazione tecnica completa è in `CLAUDE.md`: questo file riassume solo 
 - **Interviste** (Bio): una sola, "Puntata live al Welcome Home" (If You Wanna Be My Lover podcast, 2026); citazione ancora segnaposto.
 - **Foto nuove**: testata Bio `bio-hero.webp` (bus), testata Press `press-hero.webp` (muro verde, B/N, foto a destra/in alto per non stare sotto il testo).
 
+## Fatto il 2026-12-15 (pubblicato)
+- **TikTok** @donperomusic nel footer e nel menu mobile (da confermare con l'utente: esiste anche @donpero).
+- **Produzioni**: fascia più chiara (bianco 5% + alone verde, bordi) su tutti gli schermi per staccarla da "Ascolta ora"; su telefono schede strette (quasi due per schermata).
+- **Hero mobile**: non più a tutto schermo (fascia video + pulsanti) e divisore sotto, prima della Bio.
+- Nota test: Chrome headless impagina ad almeno ~500 px; per screenshot mobili veri usare un iframe largo 390 px (e una copia della pagina senza preloader).
+
 ## Da fare / in attesa dell'utente
 0. **Citazione dell'intervista** sotto il video in Bio; conferma di tipo/ruolo delle produzioni (e se tenere il videoclip di Zero Otto, che è anche in "Ascolta ora").
 1. **YouTube**: link del canale (riga link in "Ascolta ora") e link delle 3 uscite (icone grigie nelle copertine).

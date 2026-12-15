@@ -5755,8 +5755,15 @@ button.animate-btn::after,
 
 @media (max-aspect-ratio: 1/1) {
   .section-hero-v1 {
-    min-height: 100vh;
-    min-height: 100svh;
+    min-height: 0;
+    padding-top: calc(64px + 73vw);
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--white-16);
+  }
+  .section-hero-v1 .overlay {
+    bottom: 0;
+  }
+  .section-hero-v1 {
     overflow-x: clip;
   }
   .section-hero-v1 .bg-video {
@@ -5764,7 +5771,7 @@ button.animate-btn::after,
   }
   .section-hero-v1 .bg-video video {
     position: absolute;
-    top: 36%;
+    top: calc(64px + 36.5vw);
     left: 50%;
     width: 130%;
     height: auto;
@@ -5775,7 +5782,7 @@ button.animate-btn::after,
     mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
   }
   .section-hero-v1 .col-left {
-    margin-bottom: 24px;
+    margin-bottom: 0;
   }
   .section-hero-v1 .col-left .tf-list.vertical {
     display: flex;
@@ -9952,6 +9959,13 @@ html.is-open {
    Griglia di uscite: copertina, tipo · anno, titolo, artisti e link alle piattaforme. */
 .section-disco {
   border-top: 1px solid var(--white-16);
+  border-bottom: 1px solid var(--white-16);
+  background: radial-gradient(ellipse 70% 45% at 50% 0%, rgba(var(--primary-rgb), 0.07) 0%, transparent 70%), rgba(255, 255, 255, 0.05);
+}
+@media (max-width: 767px) {
+  .section-disco {
+    background: radial-gradient(ellipse 90% 40% at 50% 0%, rgba(var(--primary-rgb), 0.07) 0%, transparent 70%), rgba(255, 255, 255, 0.05);
+  }
 }
 
 .disco-head {
@@ -10037,8 +10051,8 @@ html.is-open {
 }
 @media (max-width: 767px) {
   .disco-grid {
-    --gap: 16px;
-    grid-auto-columns: 62%;
+    --gap: 14px;
+    grid-auto-columns: 44%;
   }
 }
 

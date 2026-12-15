@@ -2246,9 +2246,20 @@
 // Il video è una fascia a tutta larghezza (ingrandita del 30% per tagliare solo i bordi
 // vuoti ai lati) nella parte alta della hero, con i bordi sfumati nel nero; testi sotto.
 @media (max-aspect-ratio: 1/1) {
+    // Altezza = fascia del video + pulsanti (niente più schermo intero: nella hero restano
+    // solo ASCOLTA ORA e SEGUI, e a tutta altezza sotto il video restava un vuoto nero).
+    // Fascia video: 130vw * 9/16 = ~73vw, sotto l'header (~64px).
     .section-hero-v1 {
-        min-height: 100vh;
-        min-height: 100svh;
+        min-height: 0;
+        padding-top: calc(64px + 73vw);
+        padding-bottom: 40px;
+        // divisore tra la hero e la Bio (stesso filo sottile delle altre sezioni)
+        border-bottom: 1px solid var(--white-16);
+
+        // la sfumatura in basso (bottom: -1px) coprirebbe il divisore
+        .overlay {
+            bottom: 0;
+        }
 
         // "clip" sulla hero intera: il video ingrandito non deve allargare la pagina
         // (con overflow solo sul .bg-video la larghezza del layout su mobile saliva a ~425px)
@@ -2260,7 +2271,7 @@
 
         .bg-video video {
             position: absolute;
-            top: 36%;
+            top: calc(64px + 36.5vw);
             left: 50%;
             width: 130%;
             height: auto;
@@ -2271,9 +2282,9 @@
             mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
         }
 
-        // Ruoli su una riga per lasciare spazio al logo
+        // Ruoli su una riga per lasciare spazio al logo (colonna oggi vuota: nessun margine)
         .col-left {
-            margin-bottom: 24px;
+            margin-bottom: 0;
         }
 
         .col-left .tf-list.vertical {
