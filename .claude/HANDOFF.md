@@ -30,6 +30,10 @@ La documentazione tecnica completa è in `CLAUDE.md`: questo file riassume solo 
 - **Hero mobile**: non più a tutto schermo (fascia video + pulsanti) e divisore sotto, prima della Bio.
 - Nota test: Chrome headless impagina ad almeno ~500 px; per screenshot mobili veri usare un iframe largo 390 px (e una copia della pagina senza preloader).
 
+## Fatto il 2026-12-16 (pubblicato)
+- **Home**: Produzioni e "Trasmissioni sonore" unite in un'unica sezione `#listenScroll` (sopra la TV ON AIR, sotto il blocco "ALTRE PRODUZIONI" a carosello); tolta la fascia grigia. Bio della home senza schede Genere/Da/Primo album e frase su DESTINO.
+- Nota deploy: controllare sempre l'esito su GitHub (API pubblica `repos/don-pero/don-pero.github.io/actions/runs`); il 2026-12-15 deploy-pages è fallito per errore temporaneo di GitHub, risolto con un commit vuoto.
+
 ## Da fare / in attesa dell'utente
 0. **Citazione dell'intervista** sotto il video in Bio; conferma di tipo/ruolo delle produzioni (e se tenere il videoclip di Zero Otto, che è anche in "Ascolta ora").
 1. **YouTube**: link del canale (riga link in "Ascolta ora") e link delle 3 uscite (icone grigie nelle copertine).

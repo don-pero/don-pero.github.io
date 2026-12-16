@@ -1,4 +1,4 @@
-/* Home, sezione Produzioni (#musicaScroll): frecce per il carosello a scorrimento.
+/* Home, "Altre produzioni" (#musicaScroll, dentro la sezione Ascolta ora): frecce per il carosello a scorrimento.
    Lo scorrimento è nativo (scroll-snap in _discography.scss); qui solo le frecce,
    nascoste quando tutte le schede entrano nello schermo. */
 (function () {
@@ -30,5 +30,6 @@
         raf = requestAnimationFrame(update);
     }, { passive: true });
     window.addEventListener("resize", update);
+    window.addEventListener("load", update); // ricontrolla a pagina caricata (stili e font pronti)
     update();
 })();

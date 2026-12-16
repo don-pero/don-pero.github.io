@@ -9903,16 +9903,24 @@ html.is-open {
     transition: none;
   }
 }
-/* ---------- Home: sezione Musica / Produzioni (#musicaScroll) ----------
-   Griglia di uscite: copertina, tipo · anno, titolo, artisti e link alle piattaforme. */
-.section-disco {
+/* ---------- Home: "Altre produzioni" (#musicaScroll) ----------
+   Blocco in fondo alla sezione "Ascolta ora" (#listenScroll), su richiesta un'unica sezione:
+   sopra le uscite di DONPERO nella cornice TV, sotto le altre produzioni a carosello.
+   Schede: copertina, tipo · anno, titolo, artisti e link alle piattaforme. */
+.listen-more {
+  margin-top: 96px;
+  padding-top: 48px;
   border-top: 1px solid var(--white-16);
-  border-bottom: 1px solid var(--white-16);
-  background: radial-gradient(ellipse 70% 45% at 50% 0%, rgba(var(--primary-rgb), 0.07) 0%, transparent 70%), rgba(255, 255, 255, 0.05);
+}
+@media (max-width: 991px) {
+  .listen-more {
+    margin-top: 72px;
+  }
 }
 @media (max-width: 767px) {
-  .section-disco {
-    background: radial-gradient(ellipse 90% 40% at 50% 0%, rgba(var(--primary-rgb), 0.07) 0%, transparent 70%), rgba(255, 255, 255, 0.05);
+  .listen-more {
+    margin-top: 56px;
+    padding-top: 36px;
   }
 }
 
@@ -9922,38 +9930,24 @@ html.is-open {
   align-items: flex-end;
   flex-wrap: wrap;
   gap: 16px 40px;
-  margin-bottom: 56px;
+  margin-bottom: 36px;
 }
 @media (max-width: 767px) {
   .disco-head {
-    margin-bottom: 36px;
+    margin-bottom: 24px;
   }
 }
 
 .disco-kicker {
-  color: var(--white-64);
-  margin-bottom: 24px;
-}
-
-.disco-heading {
-  font-size: clamp(44px, 5.5vw, 88px);
-  line-height: 0.95;
-  font-weight: 550;
-  letter-spacing: -0.05em;
-  margin: 0;
-  text-transform: uppercase;
+  color: var(--white);
+  margin: 0 0 12px;
+  line-height: inherit;
+  letter-spacing: inherit;
 }
 
 .disco-sub {
-  max-width: 36ch;
+  max-width: 40ch;
   margin: 0;
-}
-
-.disco-side {
-  display: flex;
-  align-items: flex-end;
-  gap: 24px 32px;
-  flex-wrap: wrap;
 }
 
 .disco-nav {
