@@ -34,6 +34,12 @@ La documentazione tecnica completa è in `CLAUDE.md`: questo file riassume solo 
 - **Home**: Produzioni e "Trasmissioni sonore" unite in un'unica sezione `#listenScroll` (sopra la TV ON AIR, sotto il blocco "ALTRE PRODUZIONI" a carosello); tolta la fascia grigia. Bio della home senza schede Genere/Da/Primo album e frase su DESTINO.
 - Nota deploy: controllare sempre l'esito su GitHub (API pubblica `repos/don-pero/don-pero.github.io/actions/runs`); il 2026-12-15 deploy-pages è fallito per errore temporaneo di GitHub, risolto con un commit vuoto.
 
+## Fatto il 2026-12-16 (pubblicato) – audit Archivio e prestazioni
+- Archivio: didascalie intere (max 2 righe), niente `src=""`; footer: mail va a capo dopo la @.
+- Deploy: azioni GitHub Pages aggiornate (checkout v7, configure-pages v6, upload-pages-artifact v5 con include-hidden-files, deploy-pages v5): prima falliva con "No artifacts named github-pages".
+- Prestazioni: video hero 1,6 MB -> 540 KB; press-hero 214 -> 127 KB; bio-home 153 -> 111 KB; Caveat 73 -> 46 KB (solo 400, latino); bootstrap.min.js tolto (menu mobile ora in `assets/js/menu.js`); bootstrap.min.css ridotto con PurgeCSS (316 -> 38 KB; originale e config in `.claude/vendor/`); cancellata `bio-cover.webp` inutilizzata.
+- Test: screenshot prima/dopo di tutte le pagine identici; script CDP in tempo reale per menu e lightbox (Chrome headless con --virtual-time-budget a volte non carica il CSS o non lancia l'evento close del dialog: rifare la prova prima di concludere).
+
 ## Da fare / in attesa dell'utente
 0. **Citazione dell'intervista** sotto il video in Bio; conferma di tipo/ruolo delle produzioni (e se tenere il videoclip di Zero Otto, che è anche in "Ascolta ora").
 1. **YouTube**: link del canale (riga link in "Ascolta ora") e link delle 3 uscite (icone grigie nelle copertine).
