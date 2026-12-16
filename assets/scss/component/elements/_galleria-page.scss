@@ -174,20 +174,24 @@ html.is-open {
     }
 }
 
+// didascalia: va a capo (massimo due righe) invece di tagliarsi con "…" (su desktop
+// "Dreamer Protocol #1 '26" perdeva l'anno)
 .polaroid-caption {
-    display: block;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
     min-height: 56px;
-    line-height: 56px;
+    padding: 13px 0 9px;
+    line-height: 1.1;
     font-family: "Caveat", cursive;
     font-size: 26px;
     color: #2a2a2a;
-    white-space: nowrap;
     overflow: hidden;
-    text-overflow: ellipsis;
 
     @include res(md) {
         min-height: 44px;
-        line-height: 44px;
+        padding: 10px 0 6px;
         font-size: 21px;
     }
 }
