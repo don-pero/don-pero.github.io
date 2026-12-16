@@ -25,7 +25,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Prepara la cartella del sito
         run: |
@@ -58,9 +58,12 @@ jobs:
             rm -f _site/manutenzione.html
           fi
 
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v6
+      # Versioni aggiornate il 2026-12-16: con upload-pages-artifact@v3 + deploy-pages@v4 il deploy
+      # falliva a volte con "No artifacts named github-pages were found".
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
+          include-hidden-files: true
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
