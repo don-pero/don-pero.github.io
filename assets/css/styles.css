@@ -9905,6 +9905,109 @@ html.is-open {
     transition: none;
   }
 }
+.section-archive-home {
+  border-top: 1px solid var(--white-16);
+  overflow: hidden;
+}
+.section-archive-home .archive-home-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 80px;
+  align-items: center;
+}
+@media (max-width: 991px) {
+  .section-archive-home .archive-home-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 56px;
+  }
+}
+.section-archive-home .archive-home-title {
+  font-size: clamp(56px, 7vw, 112px);
+  font-weight: 550;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  margin: 0;
+}
+.section-archive-home .archive-home-desc {
+  font-size: clamp(16px, 1.5vw, 20px);
+  line-height: 1.5;
+  color: var(--white-64);
+  max-width: 44ch;
+  margin: 24px 0 0;
+}
+.section-archive-home .archive-home-actions {
+  margin-top: 40px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+}
+.section-archive-home .archive-home-count {
+  margin: 0;
+  font-family: "Courier New", Courier, ui-monospace, monospace;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--white-64);
+}
+.section-archive-home .archive-home-media {
+  width: 100%;
+  max-width: 560px;
+  justify-self: end;
+}
+@media (max-width: 991px) {
+  .section-archive-home .archive-home-media {
+    justify-self: center;
+  }
+}
+.section-archive-home .archive-home-board {
+  padding: 8px 0;
+}
+@media (max-width: 767px) {
+  .section-archive-home .archive-home-board {
+    padding: 4px 0;
+  }
+}
+.section-archive-home .archive-home-viewport {
+  overflow: hidden;
+  padding: 36px 0 48px;
+}
+@media (max-width: 767px) {
+  .section-archive-home .archive-home-viewport {
+    padding: 28px 0 40px;
+  }
+}
+.section-archive-home .archive-home-track {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.section-archive-home .archive-home-slide {
+  flex: 0 0 100%;
+  display: flex;
+  justify-content: center;
+  padding: 0 24px;
+}
+.section-archive-home .polaroid {
+  max-width: 300px;
+}
+@media (max-width: 767px) {
+  .section-archive-home .polaroid {
+    max-width: 240px;
+  }
+}
+.section-archive-home .polaroid-btn {
+  cursor: pointer;
+  text-decoration: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .section-archive-home .archive-home-track {
+    transition: none;
+  }
+}
+
 /* ---------- Home: "Altre produzioni" (#musicaScroll) ----------
    Blocco in fondo alla sezione "Ascolta ora" (#listenScroll), su richiesta un'unica sezione:
    sopra le uscite di DONPERO nella cornice TV, sotto le altre produzioni a carosello.

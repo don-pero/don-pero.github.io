@@ -1,0 +1,122 @@
+@use "../../abstracts/index" as *;
+
+// ======= Archivio (home, #archivioScroll) =======
+// Impostata come la Bio (due colonne) ma a specchio: testo a sinistra, a destra una piccola bacheca di
+// sughero con UNA polaroid alla volta che scorre da sola (assets/js/archivio-home.js).
+// Riusa gli stili della pagina Archivio (_galleria-page.scss): .gallery-board, .polaroid*, .gallery-stamp,
+// .gallery-file, .redacted. Qui solo impaginazione e carosello.
+.section-archive-home {
+    border-top: 1px solid var(--white-16);
+    overflow: hidden; // il timbro ruotato non deve allargare la pagina
+
+    .archive-home-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+        gap: 80px;
+        align-items: center;
+
+        @include res(lg) {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 56px;
+        }
+    }
+
+
+    // come il titolo della pagina Archivio, in scala ridotta
+    .archive-home-title {
+        font-size: clamp(56px, 7vw, 112px);
+        font-weight: 550;
+        line-height: 0.95;
+        letter-spacing: -0.05em;
+        margin: 0;
+    }
+
+    .archive-home-desc {
+        font-size: clamp(16px, 1.5vw, 20px);
+        line-height: 1.5;
+        color: var(--white-64);
+        max-width: 44ch;
+        margin: 24px 0 0;
+    }
+
+    .archive-home-actions {
+        margin-top: 40px;
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 16px 28px;
+    }
+
+    // contatore dattiloscritto "01 / 03"
+    .archive-home-count {
+        margin: 0;
+        font-family: "Courier New", Courier, ui-monospace, monospace;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        color: var(--white-64);
+    }
+
+    .archive-home-media {
+        width: 100%;
+        max-width: 560px;
+        justify-self: end;
+
+        @include res(lg) {
+            justify-self: center;
+        }
+    }
+
+    .archive-home-board {
+        padding: 8px 0;
+
+        @include res(md) {
+            padding: 4px 0;
+        }
+    }
+
+    // finestra del carosello: lascia spazio a puntina (sopra) e cartellino (sotto)
+    .archive-home-viewport {
+        overflow: hidden;
+        padding: 36px 0 48px;
+
+        @include res(md) {
+            padding: 28px 0 40px;
+        }
+    }
+
+    .archive-home-track {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+    }
+
+    .archive-home-slide {
+        flex: 0 0 100%;
+        display: flex;
+        justify-content: center;
+        padding: 0 24px;
+    }
+
+    .polaroid {
+        max-width: 300px;
+
+        @include res(md) {
+            max-width: 240px;
+        }
+    }
+
+    // qui la polaroid porta alla pagina Archivio, non ingrandisce
+    .polaroid-btn {
+        cursor: pointer;
+        text-decoration: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .archive-home-track {
+            transition: none;
+        }
+    }
+}

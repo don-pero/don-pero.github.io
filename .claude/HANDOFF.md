@@ -40,6 +40,9 @@ La documentazione tecnica completa è in `CLAUDE.md`: questo file riassume solo 
 - Prestazioni: video hero 1,6 MB -> 540 KB; press-hero 214 -> 127 KB; bio-home 153 -> 111 KB; Caveat 73 -> 46 KB (solo 400, latino); bootstrap.min.js tolto (menu mobile ora in `assets/js/menu.js`); bootstrap.min.css ridotto con PurgeCSS (316 -> 38 KB; originale e config in `.claude/vendor/`); cancellata `bio-cover.webp` inutilizzata.
 - Test: screenshot prima/dopo di tutte le pagine identici; script CDP in tempo reale per menu e lightbox (Chrome headless con --virtual-time-budget a volte non carica il CSS o non lancia l'evento close del dialog: rifare la prova prima di concludere).
 
+## Fatto il 2026-12-17 (pubblicato)
+- Home: nuova sezione Archivio `#archivioScroll` dopo la Bio (testo a sinistra, bacheca con polaroid a scorrimento automatico a destra, foto da galleria-data.js; `archivio-home.js`, `_archive-home.scss`).
+
 ## Da fare / in attesa dell'utente
 0. **Citazione dell'intervista** sotto il video in Bio; conferma di tipo/ruolo delle produzioni (e se tenere il videoclip di Zero Otto, che è anche in "Ascolta ora").
 1. **YouTube**: link del canale (riga link in "Ascolta ora") e link delle 3 uscite (icone grigie nelle copertine).

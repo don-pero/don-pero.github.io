@@ -27,7 +27,7 @@
     <link rel="stylesheet" href="assets/icon/icomoon/style.css">
     <!-- css -->
     <link rel="stylesheet" href="assets/css/bootstrap.min.css">
-    <link rel="stylesheet" type="text/css" href="assets/css/styles.css?v=e41b8c78">
+    <link rel="stylesheet" type="text/css" href="assets/css/styles.css?v=bcd7deb5">
 
     <!-- Favicon and Touch Icons  -->
     <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -351,6 +351,45 @@ SERVICE disattivata -->
             </div>
         </section>
         <!-- /Bio -->
+        <!-- Archivio: anteprima della pagina galleria.html, impostata come la Bio (testo a sinistra, immagine a destra).
+             Le polaroid scorrono da sole una alla volta e sono prese da assets/js/galleria-data.js (le stesse foto
+             dell'Archivio: per aggiungerne una basta la riga lì). Logica in assets/js/archivio-home.js, stili in _archive-home.scss.
+             La polaroid qui sotto resta visibile solo se JavaScript è spento. -->
+        <section class="section-archive-home flat-spacing" id="archivioScroll" aria-labelledby="archivioTitle">
+            <div class="container">
+                <div class="archive-home-grid">
+                    <div class="archive-home-text">
+                        <h2 class="archive-home-title" id="archivioTitle">Archivio</h2>
+                        <p class="gallery-file archive-home-file">FASCICOLO N° 0096 <span aria-hidden="true">·</span> SOGGETTO: DONPERO <span aria-hidden="true">·</span> STATO: APERTO</p>
+                        <p class="archive-home-desc">Scatti dai set, dallo studio e dalla strada. Materiale <span class="redacted" tabindex="0">riservato</span>, raccolto reperto dopo reperto.</p>
+                        <div class="archive-home-actions">
+                            <a href="galleria.html" class="tf-btn">APRI L'ARCHIVIO</a>
+                            <p class="archive-home-count" aria-live="off"><span data-archive-current>01</span> / <span data-archive-total>03</span></p>
+                        </div>
+                    </div>
+                    <div class="archive-home-media">
+                        <div class="gallery-board archive-home-board">
+                            <span class="gallery-stamp" aria-hidden="true">TOP SECRET</span>
+                            <div class="archive-home-viewport">
+                                <ul class="archive-home-track" role="list" aria-label="Foto dall'Archivio">
+                                    <li class="archive-home-slide">
+                                        <div class="polaroid" style="--r:-3.2deg" data-pin="green">
+                                            <a class="polaroid-btn" href="galleria.html">
+                                                <span class="polaroid-pin" aria-hidden="true"></span>
+                                                <span class="polaroid-photo"><img loading="lazy" width="700" height="700" src="assets/images/galleria/01-thumb.webp" alt="Ritratto di DONPERO davanti a una bacheca di ritagli di giornale, con braccia incrociate e maglia nera"></span>
+                                                <span class="polaroid-caption">Campobasso <span class="polaroid-year">'26</span></span>
+                                                <span class="polaroid-tag" aria-hidden="true">REPERTO N° 01</span>
+                                            </a>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- /Archivio -->
         <!-- Ascolta -->
         <section class="section-listen flat-spacing" id="listenScroll">
             <div class="container">
@@ -732,6 +771,8 @@ SERVICE disattivata -->
     <script src="assets/js/gsapAnimation.js?v=6103a1dc"></script>
     <script src="assets/js/main.js?v=a026464c"></script>
     <script src="assets/js/disco.js?v=9d43c079"></script>
+    <script src="assets/js/galleria-data.js?v=5cde5e6a"></script>
+    <script src="assets/js/archivio-home.js?v=de55d303"></script>
 </body>
 
 </html>
